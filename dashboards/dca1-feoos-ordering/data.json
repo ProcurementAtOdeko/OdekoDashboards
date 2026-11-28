@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-28T10:55:38.495468+00:00",
+  "generatedAt": "2026-11-28T19:09:10.086846+00:00",
   "warehouse": "DCA1",
   "feoosRange": {
     "min": "2026-11-22",
-    "max": "2026-11-25",
-    "days": 4
+    "max": "2026-11-27",
+    "days": 6
   },
   "salesRange": {
     "min": null,
@@ -12,15 +12,15 @@
   },
   "locationLevel": true,
   "sourceNote": {
-    "dca1FeoosEvents": 40,
-    "networkFeoosDca1Events": 109,
-    "networkFeoosDca1Locations": 30,
+    "dca1FeoosEvents": 47,
+    "networkFeoosDca1Events": 115,
+    "networkFeoosDca1Locations": 29,
     "networkFeoosCohortLocations": 2
   },
   "summary": {
-    "feoosEvents": 40,
+    "feoosEvents": 47,
     "feoosSkus": 13,
-    "feoosUnits": 1222.0,
+    "feoosUnits": 1236.0,
     "feoosCohortSkus": 0,
     "feoosCohortUnits": 0,
     "feoosTransitionSkus": 3,
@@ -50,11 +50,11 @@
     {
       "name": "Banneton All-Butter Danish Twist, 60 Piece",
       "brand": "Banneton",
-      "events": 4,
-      "units": 1114.0,
+      "events": 7,
+      "units": 1117.0,
       "firstEvent": "2026-11-23",
-      "lastEvent": "2026-11-25",
-      "daysAffected": 2,
+      "lastEvent": "2026-11-27",
+      "daysAffected": 3,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -78,15 +78,29 @@
     {
       "name": "Mooala Barista Banana Milk 32oz",
       "brand": "Mooala",
-      "events": 5,
-      "units": 16.0,
+      "events": 6,
+      "units": 22.0,
       "firstEvent": "2026-11-23",
-      "lastEvent": "2026-11-25",
-      "daysAffected": 3,
+      "lastEvent": "2026-11-27",
+      "daysAffected": 4,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
       "pack": "32 oz",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Cuisine Solutions Bacon and Cheddar Egg Bite - 1 / 40 ct",
+      "brand": "Cuisine Solutions",
+      "events": 12,
+      "units": 16.0,
+      "firstEvent": "2026-11-23",
+      "lastEvent": "2026-11-27",
+      "daysAffected": 4,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "",
       "formatStatus": "n/a"
     },
     {
@@ -101,20 +115,6 @@
       "inTransition": false,
       "inPlan": false,
       "pack": "32 oz",
-      "formatStatus": "n/a"
-    },
-    {
-      "name": "Cuisine Solutions Bacon and Cheddar Egg Bite - 1 / 40 ct",
-      "brand": "Cuisine Solutions",
-      "events": 9,
-      "units": 11.0,
-      "firstEvent": "2026-11-23",
-      "lastEvent": "2026-11-25",
-      "daysAffected": 3,
-      "cohortOrders": false,
-      "inTransition": false,
-      "inPlan": false,
-      "pack": "",
       "formatStatus": "n/a"
     },
     {
@@ -250,18 +250,23 @@
       "date": "2026-11-25",
       "events": 11,
       "units": 1160.0
+    },
+    {
+      "date": "2026-11-27",
+      "events": 7,
+      "units": 14.0
     }
   ],
   "feoosBrands": [
     {
       "brand": "Banneton",
-      "units": 1114.0,
-      "events": 4
+      "units": 1117.0,
+      "events": 7
     },
     {
       "brand": "Mooala",
-      "units": 40.0,
-      "events": 10
+      "units": 46.0,
+      "events": 11
     },
     {
       "brand": "1883",
@@ -275,8 +280,8 @@
     },
     {
       "brand": "Cuisine Solutions",
-      "units": 11.0,
-      "events": 9
+      "units": 16.0,
+      "events": 12
     },
     {
       "brand": "Monin",
