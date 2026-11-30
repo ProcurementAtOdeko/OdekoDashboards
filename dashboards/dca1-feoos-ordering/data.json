@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-30T04:31:50.151017+00:00",
+  "generatedAt": "2026-11-30T16:15:36.941532+00:00",
   "warehouse": "DCA1",
   "feoosRange": {
-    "min": "2026-11-23",
+    "min": "2026-11-24",
     "max": "2026-11-27",
-    "days": 5
+    "days": 4
   },
   "salesRange": {
     "min": null,
@@ -12,18 +12,18 @@
   },
   "locationLevel": true,
   "sourceNote": {
-    "dca1FeoosEvents": 46,
-    "networkFeoosDca1Events": 111,
-    "networkFeoosDca1Locations": 28,
+    "dca1FeoosEvents": 27,
+    "networkFeoosDca1Events": 85,
+    "networkFeoosDca1Locations": 26,
     "networkFeoosCohortLocations": 2
   },
   "summary": {
-    "feoosEvents": 46,
-    "feoosSkus": 13,
-    "feoosUnits": 1234.0,
+    "feoosEvents": 27,
+    "feoosSkus": 10,
+    "feoosUnits": 1198.0,
     "feoosCohortSkus": 0,
     "feoosCohortUnits": 0,
-    "feoosTransitionSkus": 3,
+    "feoosTransitionSkus": 1,
     "cohortTotal": 73,
     "cohortLive": 0,
     "cohortNotYet": 73,
@@ -50,11 +50,11 @@
     {
       "name": "Banneton All-Butter Danish Twist, 60 Piece",
       "brand": "Banneton",
-      "events": 7,
-      "units": 1117.0,
-      "firstEvent": "2026-11-23",
+      "events": 6,
+      "units": 1116.0,
+      "firstEvent": "2026-11-25",
       "lastEvent": "2026-11-27",
-      "daysAffected": 3,
+      "daysAffected": 2,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -78,11 +78,25 @@
     {
       "name": "Mooala Barista Banana Milk 32oz",
       "brand": "Mooala",
-      "events": 6,
-      "units": 22.0,
-      "firstEvent": "2026-11-23",
+      "events": 4,
+      "units": 19.0,
+      "firstEvent": "2026-11-24",
       "lastEvent": "2026-11-27",
-      "daysAffected": 4,
+      "daysAffected": 3,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "32 oz",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Mooala Barista Oat Milk 32oz",
+      "brand": "Mooala",
+      "events": 2,
+      "units": 14.0,
+      "firstEvent": "2026-11-24",
+      "lastEvent": "2026-11-25",
+      "daysAffected": 2,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -92,43 +106,15 @@
     {
       "name": "Cuisine Solutions Bacon and Cheddar Egg Bite - 1 / 40 ct",
       "brand": "Cuisine Solutions",
-      "events": 12,
-      "units": 16.0,
-      "firstEvent": "2026-11-23",
+      "events": 7,
+      "units": 10.0,
+      "firstEvent": "2026-11-24",
       "lastEvent": "2026-11-27",
-      "daysAffected": 4,
-      "cohortOrders": false,
-      "inTransition": false,
-      "inPlan": false,
-      "pack": "",
-      "formatStatus": "n/a"
-    },
-    {
-      "name": "Mooala Barista Oat Milk 32oz",
-      "brand": "Mooala",
-      "events": 3,
-      "units": 15.0,
-      "firstEvent": "2026-11-23",
-      "lastEvent": "2026-11-25",
       "daysAffected": 3,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
-      "pack": "32 oz",
-      "formatStatus": "n/a"
-    },
-    {
-      "name": "Compass Coffee Waypoint - 12 oz",
-      "brand": "Compass Coffee",
-      "events": 5,
-      "units": 8.0,
-      "firstEvent": "2026-11-23",
-      "lastEvent": "2026-11-24",
-      "daysAffected": 2,
-      "cohortOrders": false,
-      "inTransition": false,
-      "inPlan": false,
-      "pack": "12 oz",
+      "pack": "",
       "formatStatus": "n/a"
     },
     {
@@ -146,12 +132,12 @@
       "formatStatus": "n/a"
     },
     {
-      "name": "Compass Coffee Breakfast - Whole Bean - 12 oz Tin",
+      "name": "Compass Coffee Meridian - Whole Bean - 12 oz Tin",
       "brand": "Compass Coffee",
-      "events": 4,
-      "units": 6.0,
-      "firstEvent": "2026-11-23",
-      "lastEvent": "2026-11-23",
+      "events": 2,
+      "units": 2.0,
+      "firstEvent": "2026-11-24",
+      "lastEvent": "2026-11-24",
       "daysAffected": 1,
       "cohortOrders": false,
       "inTransition": false,
@@ -160,41 +146,13 @@
       "formatStatus": "n/a"
     },
     {
-      "name": "Monin Peppermint Syrup 1 Liter Plastic Bottle",
-      "brand": "Monin",
-      "events": 1,
-      "units": 6.0,
-      "firstEvent": "2026-11-23",
-      "lastEvent": "2026-11-23",
-      "daysAffected": 1,
-      "cohortOrders": false,
-      "inTransition": true,
-      "inPlan": false,
-      "pack": "1 L plastic",
-      "formatStatus": "off-format"
-    },
-    {
-      "name": "Dr. Smoothie Classic Chai 3.5lb Bag",
-      "brand": "Dr. Smoothie",
-      "events": 1,
-      "units": 5.0,
-      "firstEvent": "2026-11-23",
-      "lastEvent": "2026-11-23",
-      "daysAffected": 1,
-      "cohortOrders": false,
-      "inTransition": true,
-      "inPlan": true,
-      "pack": "3.5 lb",
-      "formatStatus": "n/a"
-    },
-    {
-      "name": "Compass Coffee Meridian - Whole Bean - 12 oz Tin",
+      "name": "Compass Coffee Waypoint - 12 oz",
       "brand": "Compass Coffee",
-      "events": 3,
-      "units": 4.0,
-      "firstEvent": "2026-11-23",
+      "events": 2,
+      "units": 2.0,
+      "firstEvent": "2026-11-24",
       "lastEvent": "2026-11-24",
-      "daysAffected": 2,
+      "daysAffected": 1,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -232,11 +190,6 @@
   ],
   "feoosTrend": [
     {
-      "date": "2026-11-23",
-      "events": 19,
-      "units": 36.0
-    },
-    {
       "date": "2026-11-24",
       "events": 9,
       "units": 24.0
@@ -255,13 +208,13 @@
   "feoosBrands": [
     {
       "brand": "Banneton",
-      "units": 1117.0,
-      "events": 7
+      "units": 1116.0,
+      "events": 6
     },
     {
       "brand": "Mooala",
-      "units": 44.0,
-      "events": 10
+      "units": 40.0,
+      "events": 7
     },
     {
       "brand": "1883",
@@ -269,24 +222,14 @@
       "events": 1
     },
     {
-      "brand": "Compass Coffee",
-      "units": 18.0,
-      "events": 12
-    },
-    {
       "brand": "Cuisine Solutions",
-      "units": 16.0,
-      "events": 12
+      "units": 10.0,
+      "events": 7
     },
     {
-      "brand": "Monin",
-      "units": 6.0,
-      "events": 1
-    },
-    {
-      "brand": "Dr. Smoothie",
-      "units": 5.0,
-      "events": 1
+      "brand": "Compass Coffee",
+      "units": 4.0,
+      "events": 4
     },
     {
       "brand": "Humankind",
