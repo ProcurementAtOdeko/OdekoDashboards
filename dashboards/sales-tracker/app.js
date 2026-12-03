@@ -212,7 +212,10 @@ async function init() {
   DATA.items.forEach(addShares);
   DATA.parents.forEach(addShares);
   if (DATA.brands && DATA.brands.length) {
-    DATA.brands.forEach(addShares);
+    // Brands are keyed by name in the build, but expanding a row, the CSV
+    // button and the expanded-set all key on uuid, so give each a synthetic
+    // one. uuidOf() rejects it, so it never reaches a CSV's UUID column.
+    DATA.brands.forEach(b => { b.uuid = "b:" + b.name; addShares(b); });
     document.getElementById("tab-brands").hidden = false;
   }
   if (hasBL()) {
@@ -258,6 +261,17 @@ const byValueDesc = (a, b) => hasRev() ? (b.rev || 0) - (a.rev || 0) : b.units -
 // drop out, since the tab keeps only parents with more than one location.
 // ISO date that a pair's first order must be on or after to count as a new
 // location, mirroring the build: dateRange.end minus newLocationDays.
+// ISO date a first order must be on or after to count as a new placement,
+// mirroring the build: dateRange.end minus newPlacementDays.
+function newPlacementCutoff() {
+  const end = DATA.dateRange && DATA.dateRange.end;
+  const days = DATA.newPlacementDays;
+  if (!end || !days) return null;
+  const d = new Date(end + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() - days);
+  return d.toISOString().slice(0, 10);
+}
+
 function newLocationCutoff() {
   const end = DATA.dateRange && DATA.dateRange.end;
   const days = DATA.newLocationDays;
@@ -567,7 +581,7 @@ function renderTable() {
     `${fmtInt(rows.length)}${rows.length !== rowsForTab().length ? ` of ${fmtInt(rowsForTab().length)}` : ""} rows`;
   const hint = document.getElementById("table-hint");
   hint.style.display =
-    tab === "items" || tab === "customers" || tab === "parents" ? "" : "none";
+    tab === "items" || tab === "customers" || tab === "parents" || tab === "brands" ? "" : "none";
   hint.textContent = tab === "parents"
     ? "Chains with 2+ locations · click a row to see its breakdown"
     : "Click a row to see its breakdown";
@@ -652,7 +666,7 @@ function renderRow(r, spec) {
   }
 
   if (tab === "brands") {
-    return `<tr>
+    return withDetail(r, spec, `<tr class="row" data-id="${escapeHtml(r.uuid)}">
       <td>${escapeHtml(r.name)}</td>
       <td class="num">${fmt(r.units)}</td>
       ${hasRev() ? `<td class="num">${fmtMoney(r.revenue)}</td>` : ""}
@@ -665,7 +679,7 @@ function renderRow(r, spec) {
       <td class="num hide-sm">${fmtInt(r.items)}</td>
       <td class="hide-sm">${fmtDate(r.firstOrder)}</td>
       <td class="hide-sm">${fmtDate(r.lastOrder)}</td>
-    </tr>`;
+    </tr>`);
   }
 
   if (tab === "parents") {
@@ -733,10 +747,51 @@ function lineCategory(name) {
 
 // Related pairs for an expanded item/customer row, each joined to the "other"
 // entity. Shared by the detail render and its CSV export.
+// Who buys a brand: every pair whose item carries it, rolled up per customer.
+// Built on demand (one brand is open at a time) and cached, rather than
+// precomputing brands x customers for every brand at load.
+const brandBuyerCache = new Map();
+
+function brandBuyers(brandName) {
+  if (brandBuyerCache.has(brandName)) return brandBuyerCache.get(brandName);
+  const isBrandItem = DATA.items.map(i => (i.brand || "") === brandName);
+  const placementCutoff = newPlacementCutoff();
+  const byCustomer = new Map();
+  for (const pr of DATA.pairs) {
+    if (!isBrandItem[pr.i]) continue;
+    let agg = byCustomer.get(pr.c);
+    if (!agg) {
+      agg = { c: pr.c, units: 0, rev: 0, lines: 0, items: 0,
+              minDate: null, lastOrder: null, new: false };
+      byCustomer.set(pr.c, agg);
+    }
+    agg.units += pr.units;
+    agg.rev += pr.rev || 0;
+    agg.lines += pr.lines;
+    agg.items += 1;  // one pair per customer x item, so this counts SKUs
+    if (pr.minDate && (agg.minDate === null || pr.minDate < agg.minDate)) agg.minDate = pr.minDate;
+    if (pr.lastOrder && (agg.lastOrder === null || pr.lastOrder > agg.lastOrder)) agg.lastOrder = pr.lastOrder;
+  }
+  // "New" here means new to the BRAND: the customer's first order of anything
+  // carrying it falls inside the new-placement window.
+  const rows = [...byCustomer.values()];
+  for (const agg of rows) {
+    agg.new = !!(agg.minDate && placementCutoff && agg.minDate >= placementCutoff);
+    agg.units = Math.round(agg.units * 100) / 100;
+    agg.rev = Math.round(agg.rev * 100) / 100;
+  }
+  rows.sort(byValueDesc);
+  brandBuyerCache.set(brandName, rows);
+  return rows;
+}
+
 function detailPairs(r) {
   if (tab === "parents") {
     // Already aggregated per parent x item and sorted at load.
     return (DATA.parentPairs[r._idx] || []).map(p => ({ p, other: DATA.items[p.i] }));
+  }
+  if (tab === "brands") {
+    return brandBuyers(r.name).map(p => ({ p, other: DATA.customers[p.c] }));
   }
   const isItem = tab === "items";
   const idx = isItem
@@ -763,8 +818,14 @@ function detailShares(r, p, other) {
 
 function renderDetail(r, colspan) {
   const isItem = tab === "items";
-  const otherLabel = isItem ? "Customer" : "Item";
-  const thisLabel = isItem ? "% of Item" : tab === "parents" ? "% of Parent Co" : "% of Customer";
+  const isBrand = tab === "brands";
+  // Items and brands break down by who buys them; customers and parents by
+  // what they buy.
+  const otherLabel = (isItem || isBrand) ? "Customer" : "Item";
+  const thisLabel = isItem ? "% of Item"
+    : isBrand ? "% of Brand"
+    : tab === "parents" ? "% of Parent Co"
+    : "% of Customer";
   // A parent spans many locations, so "new" is a count of them rather than a
   // yes/no: how many of its locations first ordered this item in the window.
   const isParent = tab === "parents";
@@ -779,13 +840,15 @@ function renderDetail(r, colspan) {
       <td class="num">${fmtPct(s.ofMkt)}</td>
       <td class="num hide-sm">${fmtInt(p.lines)}</td>
       ${isParent ? `<td class="num${p.newLocs ? " new-locs" : ""}">${fmtInt(p.newLocs)}</td>` : ""}
+      ${isBrand ? `<td class="num">${fmtInt(p.items)}</td>` : ""}
       <td>${fmtDate(p.minDate)}</td>
       <td class="hide-sm">${fmtDate(p.lastOrder)}</td>
     </tr>`;
   }).join("");
   return `<tr class="detail"><td colspan="${colspan}">
     <div class="detail-head">
-      <span class="detail-title">${escapeHtml(r.name)} · by ${otherLabel.toLowerCase()}</span>
+      <span class="detail-title">${escapeHtml(r.name)} · by ${otherLabel.toLowerCase()}${
+        isBrand ? ` (${fmtInt(detailPairs(r).length)})` : ""}</span>
       <button class="dl-csv dl-detail" type="button" data-id="${escapeHtml(r.uuid)}" title="Download this breakdown as CSV">⬇ CSV</button>
     </div>
     <table class="detail-table">
@@ -798,6 +861,7 @@ function renderDetail(r, colspan) {
         <th class="num" title="This ${otherLabel.toLowerCase()}'s total share of the market's units, across everything">% of Market</th>
         <th class="num hide-sm">Lines</th>
         ${isParent ? `<th class="num" title="Locations of ${escapeHtml(r.name)} that first ordered this item in the last ${DATA.newLocationDays} days">New Locs (${DATA.newLocationDays}d)</th>` : ""}
+        ${isBrand ? `<th class="num" title="How many different ${escapeHtml(r.name)} SKUs this customer buys">SKUs</th>` : ""}
         <th>First Order</th>
         <th class="hide-sm">Last Order</th>
       </tr></thead>
@@ -809,17 +873,23 @@ function renderDetail(r, colspan) {
 function exportDetailCsv(r) {
   const isItem = tab === "items";
   const isParent = tab === "parents";
-  const otherLabel = isItem ? "Customer" : "Item";
-  const thisLabel = isItem ? "% of Item" : isParent ? "% of Parent Co" : "% of Customer";
+  const isBrand = tab === "brands";
+  const otherLabel = (isItem || isBrand) ? "Customer" : "Item";
+  const thisLabel = isItem ? "% of Item"
+    : isBrand ? "% of Brand"
+    : isParent ? "% of Parent Co"
+    : "% of Customer";
   // Every row is one pair, so carry both identities: the drilled-into entity
   // repeats down the file, making each row joinable on its own without
-  // needing the filename for context. Parent companies are derived from
-  // customer naming, so they have a name but no UUID of their own.
-  const otherUuidLabel = isItem ? "Account UUID" : "Item UUID";
+  // needing the filename for context. Parent companies and brands are keyed
+  // by name, so they have no UUID of their own.
+  const otherUuidLabel = (isItem || isBrand) ? "Account UUID" : "Item UUID";
   const selfHead = isItem ? ["Item", "Item UUID"]
+    : isBrand ? ["Brand", "Brand SKUs"]
     : isParent ? ["Parent Company", "Locations"]
     : ["Customer", "Account UUID"];
   const selfVals = isItem ? [r.name, uuidOf(r.uuid)]
+    : isBrand ? [r.name, r.items]
     : isParent ? [r.name, r.locations]
     : [r.name, uuidOf(r.uuid)];
   // A parent spans many locations, so it reports how many of them are new to
@@ -829,7 +899,9 @@ function exportDetailCsv(r) {
     ...selfHead, otherLabel, otherUuidLabel,
     newLabel, "Units", ...(hasRev() ? ["Revenue"] : []),
     thisLabel, ...(hasRev() ? [`${thisLabel} ($)`] : []),
-    "% of Market", "Order Lines", "First Order", "Last Order",
+    "% of Market", "Order Lines",
+    ...(isBrand ? ["SKUs Bought"] : []),
+    "First Order", "Last Order",
   ];
   const lines = [header.map(csvCell).join(",")];
   for (const { p, other } of detailPairs(r)) {
@@ -841,10 +913,12 @@ function exportDetailCsv(r) {
       s.ofThis == null ? "" : (s.ofThis * 100).toFixed(2),
       ...(hasRev() ? [s.ofThisRev == null ? "" : (s.ofThisRev * 100).toFixed(2)] : []),
       s.ofMkt == null ? "" : (s.ofMkt * 100).toFixed(2),
-      p.lines, p.minDate || "", p.lastOrder || "",
+      p.lines,
+      ...(isBrand ? [p.items] : []),
+      p.minDate || "", p.lastOrder || "",
     ].map(csvCell).join(","));
   }
-  const kind = isItem ? "item" : isParent ? "parent" : "customer";
+  const kind = isItem ? "item" : isBrand ? "brand" : isParent ? "parent" : "customer";
   const slug = r.name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || r.uuid.slice(0, 8);
   downloadCsv(lines, `${WAREHOUSE}-${kind}-${slug}-${DATA.dateRange.end}.csv`);
 }

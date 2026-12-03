@@ -217,6 +217,11 @@ def aggregate(rows, warehouse):
     # same item/customer instead of creating a duplicate name-keyed row.
     item_uuid_votes = defaultdict(Counter)
     cust_uuid_votes = defaultdict(Counter)
+    # The same item can arrive with its brand spelled differently, or blank, on
+    # different lines. Settle on one brand per item the same way, so an item
+    # belongs to exactly one brand and a brand's totals equal the sum of its
+    # items — without this the Brands tab disagrees with its own drill-down.
+    item_brand_votes = defaultdict(Counter)
     for r in rows[1:]:
         r = r + [""] * (len(header) - len(r))
         if r[c_warehouse] != warehouse:
@@ -225,8 +230,11 @@ def aggregate(rows, warehouse):
             item_uuid_votes[r[c_item_name].strip()][r[c_item_uuid].strip()] += 1
         if r[c_account].strip() and r[c_customer].strip():
             cust_uuid_votes[r[c_customer].strip()][r[c_account].strip()] += 1
+        if r[c_item_name].strip() and r[c_brand].strip():
+            item_brand_votes[r[c_item_name].strip()][r[c_brand].strip()] += 1
     item_name_to_uuid = {n: c.most_common(1)[0][0] for n, c in item_uuid_votes.items()}
     cust_name_to_uuid = {n: c.most_common(1)[0][0] for n, c in cust_uuid_votes.items()}
+    item_name_to_brand = {n: c.most_common(1)[0][0] for n, c in item_brand_votes.items()}
 
     for r in rows[1:]:
         r = r + [""] * (len(header) - len(r))
@@ -234,6 +242,8 @@ def aggregate(rows, warehouse):
             continue
         item_name = r[c_item_name].strip()
         cust_name = r[c_customer].strip()
+        # One brand per item, however this particular line spelled it.
+        item_brand = item_name_to_brand.get(item_name, r[c_brand].strip())
         item_uuid = (
             r[c_item_uuid].strip()
             or item_name_to_uuid.get(item_name)
@@ -275,7 +285,7 @@ def aggregate(rows, warehouse):
             {
                 "uuid": item_uuid,
                 "name": r[c_item_name],
-                "brand": r[c_brand],
+                "brand": item_brand,
                 "units": 0.0,
                 "lines": 0,
                 "customers": set(),
@@ -347,7 +357,9 @@ def aggregate(rows, warehouse):
         weekly[wk]["units"] += units
         weekly[wk]["lines"] += 1
         weekly[wk]["revenue"] += amount
-        brand_name = r[c_brand].strip()
+        # Aggregate on the item's settled brand, not this line's, so brand
+        # totals are exactly the sum of the items shown under that brand.
+        brand_name = item_brand
         if brand_name:
             brand_units[brand_name] += units
             br = brands[brand_name]
