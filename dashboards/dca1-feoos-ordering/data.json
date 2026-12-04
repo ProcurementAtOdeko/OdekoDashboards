@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-04T06:23:03.824165+00:00",
+  "generatedAt": "2026-12-04T15:24:23.358004+00:00",
   "warehouse": "DCA1",
   "feoosRange": {
-    "min": "2026-11-27",
-    "max": "2026-12-02",
+    "min": "2026-11-28",
+    "max": "2026-12-03",
     "days": 6
   },
   "salesRange": {
@@ -13,17 +13,17 @@
   "locationLevel": true,
   "sourceNote": {
     "dca1FeoosEvents": 41,
-    "networkFeoosDca1Events": 93,
-    "networkFeoosDca1Locations": 31,
+    "networkFeoosDca1Events": 88,
+    "networkFeoosDca1Locations": 33,
     "networkFeoosCohortLocations": 2
   },
   "summary": {
     "feoosEvents": 41,
-    "feoosSkus": 9,
-    "feoosUnits": 105.0,
+    "feoosSkus": 11,
+    "feoosUnits": 111.0,
     "feoosCohortSkus": 0,
     "feoosCohortUnits": 0,
-    "feoosTransitionSkus": 1,
+    "feoosTransitionSkus": 2,
     "cohortTotal": 73,
     "cohortLive": 0,
     "cohortNotYet": 73,
@@ -50,11 +50,11 @@
     {
       "name": "Mooala Barista Banana Milk 32oz",
       "brand": "Mooala",
-      "events": 11,
-      "units": 63.0,
-      "firstEvent": "2026-11-27",
+      "events": 10,
+      "units": 57.0,
+      "firstEvent": "2026-11-29",
       "lastEvent": "2026-12-02",
-      "daysAffected": 5,
+      "daysAffected": 4,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -64,25 +64,11 @@
     {
       "name": "Cuisine Solutions Bacon and Cheddar Egg Bite - 1 / 40 ct",
       "brand": "Cuisine Solutions",
-      "events": 14,
-      "units": 17.0,
-      "firstEvent": "2026-11-27",
-      "lastEvent": "2026-12-01",
+      "events": 12,
+      "units": 13.0,
+      "firstEvent": "2026-11-28",
+      "lastEvent": "2026-12-03",
       "daysAffected": 5,
-      "cohortOrders": false,
-      "inTransition": false,
-      "inPlan": false,
-      "pack": "",
-      "formatStatus": "n/a"
-    },
-    {
-      "name": "Banneton All-Butter Danish Twist, 60 Piece",
-      "brand": "Banneton",
-      "events": 8,
-      "units": 8.0,
-      "firstEvent": "2026-11-27",
-      "lastEvent": "2026-12-02",
-      "daysAffected": 4,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -92,15 +78,43 @@
     {
       "name": "Mooala Barista Oat Milk 32oz",
       "brand": "Mooala",
-      "events": 1,
-      "units": 6.0,
+      "events": 2,
+      "units": 12.0,
       "firstEvent": "2026-12-02",
-      "lastEvent": "2026-12-02",
-      "daysAffected": 1,
+      "lastEvent": "2026-12-03",
+      "daysAffected": 2,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
       "pack": "32 oz",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Compass Coffee Cardinal Roast - 6 / 12 oz ctn",
+      "brand": "Compass Coffee",
+      "events": 2,
+      "units": 8.0,
+      "firstEvent": "2026-12-03",
+      "lastEvent": "2026-12-03",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "6 / 12 oz",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Banneton All-Butter Danish Twist, 60 Piece",
+      "brand": "Banneton",
+      "events": 7,
+      "units": 7.0,
+      "firstEvent": "2026-11-30",
+      "lastEvent": "2026-12-03",
+      "daysAffected": 4,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "",
       "formatStatus": "n/a"
     },
     {
@@ -129,6 +143,20 @@
       "inTransition": false,
       "inPlan": false,
       "pack": "1 / 1 gal",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Boylan Bottling Co. Seltzer Lemon 12oz Bottle",
+      "brand": "Boylan Bottling Company",
+      "events": 1,
+      "units": 3.0,
+      "firstEvent": "2026-12-03",
+      "lastEvent": "2026-12-03",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": true,
+      "inPlan": false,
+      "pack": "12 oz",
       "formatStatus": "n/a"
     },
     {
@@ -176,11 +204,6 @@
   ],
   "feoosTrend": [
     {
-      "date": "2026-11-27",
-      "events": 7,
-      "units": 14.0
-    },
-    {
       "date": "2026-11-28",
       "events": 4,
       "units": 4.0
@@ -204,6 +227,11 @@
       "date": "2026-12-02",
       "events": 6,
       "units": 15.0
+    },
+    {
+      "date": "2026-12-03",
+      "events": 7,
+      "units": 20.0
     }
   ],
   "feoosBrands": [
@@ -214,13 +242,18 @@
     },
     {
       "brand": "Cuisine Solutions",
-      "units": 17.0,
-      "events": 14
+      "units": 13.0,
+      "events": 12
+    },
+    {
+      "brand": "Compass Coffee",
+      "units": 8.0,
+      "events": 2
     },
     {
       "brand": "Banneton",
-      "units": 8.0,
-      "events": 8
+      "units": 7.0,
+      "events": 7
     },
     {
       "brand": "1883",
@@ -231,6 +264,11 @@
       "brand": "SparClean",
       "units": 3.0,
       "events": 2
+    },
+    {
+      "brand": "Boylan Bottling Company",
+      "units": 3.0,
+      "events": 1
     },
     {
       "brand": "iSi",
