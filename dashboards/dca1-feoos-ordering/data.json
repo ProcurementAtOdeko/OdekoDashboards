@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-03T05:39:20.101501+00:00",
+  "generatedAt": "2026-12-04T06:23:03.824165+00:00",
   "warehouse": "DCA1",
   "feoosRange": {
     "min": "2026-11-27",
-    "max": "2026-12-01",
-    "days": 5
+    "max": "2026-12-02",
+    "days": 6
   },
   "salesRange": {
     "min": null,
@@ -12,15 +12,15 @@
   },
   "locationLevel": true,
   "sourceNote": {
-    "dca1FeoosEvents": 35,
-    "networkFeoosDca1Events": 91,
-    "networkFeoosDca1Locations": 30,
+    "dca1FeoosEvents": 41,
+    "networkFeoosDca1Events": 93,
+    "networkFeoosDca1Locations": 31,
     "networkFeoosCohortLocations": 2
   },
   "summary": {
-    "feoosEvents": 35,
-    "feoosSkus": 7,
-    "feoosUnits": 90.0,
+    "feoosEvents": 41,
+    "feoosSkus": 9,
+    "feoosUnits": 105.0,
     "feoosCohortSkus": 0,
     "feoosCohortUnits": 0,
     "feoosTransitionSkus": 1,
@@ -50,11 +50,11 @@
     {
       "name": "Mooala Barista Banana Milk 32oz",
       "brand": "Mooala",
-      "events": 10,
-      "units": 58.0,
+      "events": 11,
+      "units": 63.0,
       "firstEvent": "2026-11-27",
-      "lastEvent": "2026-12-01",
-      "daysAffected": 4,
+      "lastEvent": "2026-12-02",
+      "daysAffected": 5,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -78,15 +78,29 @@
     {
       "name": "Banneton All-Butter Danish Twist, 60 Piece",
       "brand": "Banneton",
-      "events": 6,
-      "units": 6.0,
+      "events": 8,
+      "units": 8.0,
       "firstEvent": "2026-11-27",
-      "lastEvent": "2026-12-01",
-      "daysAffected": 3,
+      "lastEvent": "2026-12-02",
+      "daysAffected": 4,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
       "pack": "",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Mooala Barista Oat Milk 32oz",
+      "brand": "Mooala",
+      "events": 1,
+      "units": 6.0,
+      "firstEvent": "2026-12-02",
+      "lastEvent": "2026-12-02",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "32 oz",
       "formatStatus": "n/a"
     },
     {
@@ -118,6 +132,34 @@
       "formatStatus": "n/a"
     },
     {
+      "name": "iSi Eco Series Professional Cream Chargers",
+      "brand": "iSi",
+      "events": 2,
+      "units": 2.0,
+      "firstEvent": "2026-11-29",
+      "lastEvent": "2026-12-02",
+      "daysAffected": 2,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Aardvark Straws - Shark Friendly - Orange - 1 / 500 ct",
+      "brand": "Aardvark",
+      "events": 1,
+      "units": 1.0,
+      "firstEvent": "2026-12-02",
+      "lastEvent": "2026-12-02",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "",
+      "formatStatus": "n/a"
+    },
+    {
       "name": "Humankind Organic Sweet Iced Tea 16oz",
       "brand": "Humankind",
       "events": 1,
@@ -129,20 +171,6 @@
       "inTransition": true,
       "inPlan": false,
       "pack": "16 oz",
-      "formatStatus": "n/a"
-    },
-    {
-      "name": "iSi Eco Series Professional Cream Chargers",
-      "brand": "iSi",
-      "events": 1,
-      "units": 1.0,
-      "firstEvent": "2026-11-29",
-      "lastEvent": "2026-11-29",
-      "daysAffected": 1,
-      "cohortOrders": false,
-      "inTransition": false,
-      "inPlan": false,
-      "pack": "",
       "formatStatus": "n/a"
     }
   ],
@@ -171,13 +199,18 @@
       "date": "2026-12-01",
       "events": 5,
       "units": 10.0
+    },
+    {
+      "date": "2026-12-02",
+      "events": 6,
+      "units": 15.0
     }
   ],
   "feoosBrands": [
     {
       "brand": "Mooala",
-      "units": 58.0,
-      "events": 10
+      "units": 69.0,
+      "events": 12
     },
     {
       "brand": "Cuisine Solutions",
@@ -186,8 +219,8 @@
     },
     {
       "brand": "Banneton",
-      "units": 6.0,
-      "events": 6
+      "units": 8.0,
+      "events": 8
     },
     {
       "brand": "1883",
@@ -200,12 +233,17 @@
       "events": 2
     },
     {
-      "brand": "Humankind",
+      "brand": "iSi",
+      "units": 2.0,
+      "events": 2
+    },
+    {
+      "brand": "Aardvark",
       "units": 1.0,
       "events": 1
     },
     {
-      "brand": "iSi",
+      "brand": "Humankind",
       "units": 1.0,
       "events": 1
     }
