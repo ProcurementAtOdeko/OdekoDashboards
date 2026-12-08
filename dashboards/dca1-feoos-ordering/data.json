@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-08T11:19:30.803905+00:00",
+  "generatedAt": "2026-12-08T22:39:23.833137+00:00",
   "warehouse": "DCA1",
   "feoosRange": {
-    "min": "2026-12-01",
-    "max": "2026-12-04",
-    "days": 4
+    "min": "2026-12-02",
+    "max": "2026-12-07",
+    "days": 6
   },
   "salesRange": {
     "min": null,
@@ -12,18 +12,18 @@
   },
   "locationLevel": true,
   "sourceNote": {
-    "dca1FeoosEvents": 23,
+    "dca1FeoosEvents": 51,
     "networkFeoosDca1Events": 97,
     "networkFeoosDca1Locations": 38,
     "networkFeoosCohortLocations": 2
   },
   "summary": {
-    "feoosEvents": 23,
-    "feoosSkus": 10,
-    "feoosUnits": 52.0,
+    "feoosEvents": 51,
+    "feoosSkus": 17,
+    "feoosUnits": 124.0,
     "feoosCohortSkus": 0,
     "feoosCohortUnits": 0,
-    "feoosTransitionSkus": 1,
+    "feoosTransitionSkus": 2,
     "cohortTotal": 73,
     "cohortLive": 0,
     "cohortNotYet": 73,
@@ -48,13 +48,13 @@
   },
   "feoos": [
     {
-      "name": "Mooala Barista Oat Milk 32oz",
+      "name": "Mooala Barista Banana Milk 32oz",
       "brand": "Mooala",
-      "events": 2,
-      "units": 12.0,
+      "events": 4,
+      "units": 26.0,
       "firstEvent": "2026-12-02",
-      "lastEvent": "2026-12-03",
-      "daysAffected": 2,
+      "lastEvent": "2026-12-07",
+      "daysAffected": 3,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -64,11 +64,11 @@
     {
       "name": "Compass Coffee Cardinal Roast - 6 / 12 oz ctn",
       "brand": "Compass Coffee",
-      "events": 3,
-      "units": 11.0,
+      "events": 8,
+      "units": 22.0,
       "firstEvent": "2026-12-03",
-      "lastEvent": "2026-12-04",
-      "daysAffected": 2,
+      "lastEvent": "2026-12-07",
+      "daysAffected": 3,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -76,13 +76,13 @@
       "formatStatus": "n/a"
     },
     {
-      "name": "Mooala Barista Banana Milk 32oz",
+      "name": "Mooala Barista Oat Milk 32oz",
       "brand": "Mooala",
       "events": 3,
-      "units": 9.0,
-      "firstEvent": "2026-12-01",
-      "lastEvent": "2026-12-02",
-      "daysAffected": 2,
+      "units": 17.0,
+      "firstEvent": "2026-12-02",
+      "lastEvent": "2026-12-07",
+      "daysAffected": 3,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -92,11 +92,11 @@
     {
       "name": "Banneton All-Butter Danish Twist, 60 Piece",
       "brand": "Banneton",
-      "events": 8,
-      "units": 8.0,
-      "firstEvent": "2026-12-01",
-      "lastEvent": "2026-12-04",
-      "daysAffected": 4,
+      "events": 14,
+      "units": 14.0,
+      "firstEvent": "2026-12-02",
+      "lastEvent": "2026-12-07",
+      "daysAffected": 6,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -104,17 +104,73 @@
       "formatStatus": "n/a"
     },
     {
-      "name": "1883 Coconut Syrup 1L Plastic",
+      "name": "1883 Dragon Fruit Lime Refresher 1L Bottle",
       "brand": "1883",
       "events": 1,
-      "units": 4.0,
-      "firstEvent": "2026-12-01",
-      "lastEvent": "2026-12-01",
+      "units": 12.0,
+      "firstEvent": "2026-12-07",
+      "lastEvent": "2026-12-07",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": true,
+      "inPlan": false,
+      "pack": "1 L",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "iSi Eco Series Professional Cream Chargers",
+      "brand": "iSi",
+      "events": 5,
+      "units": 6.0,
+      "firstEvent": "2026-12-02",
+      "lastEvent": "2026-12-07",
+      "daysAffected": 3,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Hollander White Chocolate Sauce 64oz",
+      "brand": "Hollander",
+      "events": 1,
+      "units": 6.0,
+      "firstEvent": "2026-12-07",
+      "lastEvent": "2026-12-07",
       "daysAffected": 1,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
-      "pack": "1 L plastic",
+      "pack": "64 oz",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Urnex Rinza Milk Frother Cleaner 32oz. Bottle",
+      "brand": "Urnex",
+      "events": 1,
+      "units": 4.0,
+      "firstEvent": "2026-12-06",
+      "lastEvent": "2026-12-06",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "32 oz",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Noosa Blueberry Yogurt - 6 / 4.5 oz ctn",
+      "brand": "Noosa",
+      "events": 3,
+      "units": 3.0,
+      "firstEvent": "2026-12-07",
+      "lastEvent": "2026-12-07",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "4.5 oz",
       "formatStatus": "n/a"
     },
     {
@@ -132,17 +188,73 @@
       "formatStatus": "n/a"
     },
     {
-      "name": "Cuisine Solutions Bacon and Cheddar Egg Bite - 1 / 40 ct",
-      "brand": "Cuisine Solutions",
+      "name": "Noosa Vanilla Blended - 6 / 4.5 oz ctn",
+      "brand": "Noosa",
       "events": 2,
       "units": 2.0,
-      "firstEvent": "2026-12-01",
-      "lastEvent": "2026-12-03",
+      "firstEvent": "2026-12-07",
+      "lastEvent": "2026-12-07",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "4.5 oz",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Saratoga Sparkling Spring Water 12oz",
+      "brand": "Saratoga Spring Water",
+      "events": 2,
+      "units": 2.0,
+      "firstEvent": "2026-12-06",
+      "lastEvent": "2026-12-07",
+      "daysAffected": 2,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "12 oz",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Aardvark Straws - Shark Friendly - Orange - 1 / 500 ct",
+      "brand": "Aardvark",
+      "events": 2,
+      "units": 2.0,
+      "firstEvent": "2026-12-02",
+      "lastEvent": "2026-12-07",
       "daysAffected": 2,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
       "pack": "",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "SparClean All Temp Dishwasher Detergent - 1 / 1 gal btl",
+      "brand": "SparClean",
+      "events": 1,
+      "units": 2.0,
+      "firstEvent": "2026-12-07",
+      "lastEvent": "2026-12-07",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "1 / 1 gal",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Health Ade Ginger Lemon Kombucha - 16oz Glass Bottle",
+      "brand": "Health-Ade",
+      "events": 1,
+      "units": 1.0,
+      "firstEvent": "2026-12-07",
+      "lastEvent": "2026-12-07",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "16 oz glass",
       "formatStatus": "n/a"
     },
     {
@@ -160,26 +272,12 @@
       "formatStatus": "n/a"
     },
     {
-      "name": "iSi Eco Series Professional Cream Chargers",
-      "brand": "iSi",
+      "name": "Cuisine Solutions Bacon and Cheddar Egg Bite - 1 / 40 ct",
+      "brand": "Cuisine Solutions",
       "events": 1,
       "units": 1.0,
-      "firstEvent": "2026-12-02",
-      "lastEvent": "2026-12-02",
-      "daysAffected": 1,
-      "cohortOrders": false,
-      "inTransition": false,
-      "inPlan": false,
-      "pack": "",
-      "formatStatus": "n/a"
-    },
-    {
-      "name": "Aardvark Straws - Shark Friendly - Orange - 1 / 500 ct",
-      "brand": "Aardvark",
-      "events": 1,
-      "units": 1.0,
-      "firstEvent": "2026-12-02",
-      "lastEvent": "2026-12-02",
+      "firstEvent": "2026-12-03",
+      "lastEvent": "2026-12-03",
       "daysAffected": 1,
       "cohortOrders": false,
       "inTransition": false,
@@ -189,11 +287,6 @@
     }
   ],
   "feoosTrend": [
-    {
-      "date": "2026-12-01",
-      "events": 5,
-      "units": 10.0
-    },
     {
       "date": "2026-12-02",
       "events": 6,
@@ -208,26 +301,61 @@
       "date": "2026-12-04",
       "events": 5,
       "units": 7.0
+    },
+    {
+      "date": "2026-12-05",
+      "events": 2,
+      "units": 2.0
+    },
+    {
+      "date": "2026-12-06",
+      "events": 4,
+      "units": 16.0
+    },
+    {
+      "date": "2026-12-07",
+      "events": 27,
+      "units": 64.0
     }
   ],
   "feoosBrands": [
     {
       "brand": "Mooala",
-      "units": 21.0,
-      "events": 5
+      "units": 43.0,
+      "events": 7
     },
     {
       "brand": "Compass Coffee",
-      "units": 12.0,
-      "events": 4
+      "units": 23.0,
+      "events": 9
     },
     {
       "brand": "Banneton",
-      "units": 8.0,
-      "events": 8
+      "units": 14.0,
+      "events": 14
     },
     {
       "brand": "1883",
+      "units": 12.0,
+      "events": 1
+    },
+    {
+      "brand": "iSi",
+      "units": 6.0,
+      "events": 5
+    },
+    {
+      "brand": "Hollander",
+      "units": 6.0,
+      "events": 1
+    },
+    {
+      "brand": "Noosa",
+      "units": 5.0,
+      "events": 5
+    },
+    {
+      "brand": "Urnex",
       "units": 4.0,
       "events": 1
     },
@@ -237,18 +365,18 @@
       "events": 1
     },
     {
-      "brand": "Cuisine Solutions",
+      "brand": "Saratoga Spring Water",
       "units": 2.0,
       "events": 2
     },
     {
-      "brand": "iSi",
-      "units": 1.0,
-      "events": 1
+      "brand": "Aardvark",
+      "units": 2.0,
+      "events": 2
     },
     {
-      "brand": "Aardvark",
-      "units": 1.0,
+      "brand": "SparClean",
+      "units": 2.0,
       "events": 1
     }
   ],
