@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#FFD100" />
+<title>Odeko · DCA1 Caffe Nero Exit</title>
+<link rel="icon" type="image/png" href="../_shared/odeko-logo.png" />
+<link rel="apple-touch-icon" href="../_shared/odeko-logo.png" />
+<!-- Same look as the market sales trackers. -->
+<link rel="stylesheet" href="../sales-tracker/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  .kpi.red .value { color: var(--red); }
+  .kpi.red { border-left: 3px solid var(--red); }
+  .kpi .note { color: var(--muted); font-size: 11px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filters button {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .filters button.active { background: var(--ink-2); color: #fff; border-color: var(--ink-2); }
+  td.cn { color: var(--red); font-weight: 600; }
+  td.other { color: var(--ink-2); font-weight: 600; }
+  .badge-cn {
+    display: inline-block; background: var(--red-soft); color: var(--red);
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    padding: 1px 7px; border-radius: 999px; margin-left: 6px;
+  }
+  .cn-bar { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
+  .cn-bar .bar { display: inline-flex; width: 64px; height: 8px; border-radius: 999px; overflow: hidden; background: var(--line); }
+  .cn-bar .bar span { display: block; height: 100%; }
+  .cn-bar .pct { font-size: 11px; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+  .legend-note { color: var(--muted); font-size: 12px; margin: -6px 0 16px; }
+  .legend-note .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 4px 0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img class="logo" src="../_shared/odeko-logo.png" alt="Odeko" width="40" height="40" />
+    <div>
+      <h1>DCA1 — Caffe Nero Exit Impact</h1>
+      <div class="sub" id="meta">Loading…</div>
+    </div>
+  </div>
+  <a class="back" href="../sales-tracker/DCA1/">← DCA1 sales tracker</a>
+</header>
+
+<main>
+  <div id="stale-banner" hidden></div>
+  <section class="kpis" id="kpis"></section>
+  <p class="legend-note">
+    <span class="sw" style="background:#B42318;margin-left:0"></span>Caffe Nero
+    <span class="sw" style="background:#40180B"></span>Every other DCA1 customer ·
+    trend lines exclude Caffe Nero
+  </p>
+
+  <section class="charts">
+    <div class="card chart full">
+      <h3>Revenue by Week — Caffe Nero vs Everyone Else</h3>
+      <div class="body"><canvas id="chart-weekly"></canvas></div>
+    </div>
+    <div class="card tall full">
+      <h3>Top 15 Items by Caffe Nero Revenue — and What's Left Without Them</h3>
+      <div class="body"><canvas id="chart-items"></canvas></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="tabs" id="tabs">
+      <button data-tab="items" class="active">Items</button>
+      <button data-tab="customers">Other Customers</button>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search…" />
+      <div class="filters" id="filters"></div>
+      <span class="count" id="table-count"></span>
+      <button id="dl-csv" class="dl-csv" type="button" title="Download the current view as CSV">⬇ CSV</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table id="grid">
+        <thead id="grid-head"></thead>
+        <tbody id="grid-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const fmtInt = (n) => n == null ? "—" : n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+const fmt = (n) => n == null ? "—" :
+  Math.abs(n) >= 1000 ? n.toLocaleString(undefined, { maximumFractionDigits: 0 })
+                      : n.toLocaleString(undefined, { maximumFractionDigits: 1 });
+const fmtMoney = (n) => n == null ? "—" : "$" + Math.round(n).toLocaleString();
+const fmtPct = (v) => v == null ? "—" : (v >= 0.1 ? Math.round(v * 100) : (v * 100).toFixed(1)) + "%";
+const fmtDate = (s) => s || "—";
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const uuidOf = (v) => /^[0-9a-f]{8}-/.test(v || "") ? v : "";
+
+const PALETTE = { ink: "#40180B", muted: "#8A7B6A", line: "#E6DFCC", red: "#B42318",
+                  amber: "#B5660A", green: "#1F7A33" };
+
+let DATA = null;
+let tab = "items";
+let filter = "cn";
+let sortKey = "cnRevenue";
+let sortDir = "desc";
+let filterText = "";
+
+const FILTERS = {
+  cn:        { label: "Caffe Nero buys", test: r => r.cnUnits > 0 },
+  dependent: { label: "≥50% Caffe Nero", test: r => r.cnUnits > 0 && r.cnShare >= DATA.dependentShare },
+  cnOnly:    { label: "Only Caffe Nero", test: r => r.cnOnly },
+  all:       { label: "All items",       test: () => true },
+};
+
+const TABS = {
+  items: {
+    columns: [
+      { key: "name", label: "Item" },
+      { key: "brand", label: "Brand", hideSm: true },
+      { key: "cnRevenue", label: "Caffe Nero Rev", num: true },
+      { key: "cnUnits", label: "CN Units", num: true, hideSm: true },
+      { key: "cnLocations", label: "CN Locs", num: true, hideSm: true },
+      { key: "otherRevenue", label: "Other Rev", num: true },
+      { key: "otherUnits", label: "Other Units", num: true, hideSm: true },
+      { key: "otherCustomers", label: "Other Customers", num: true },
+      { key: "cnShare", label: "CN Share of Rev", num: true },
+      { key: "trendDelta", label: "Trend ex-CN (4w)", num: true },
+    ],
+    defaultSort: "cnRevenue",
+  },
+  customers: {
+    columns: [
+      { key: "name", label: "Customer" },
+      { key: "revenue", label: "Revenue", num: true },
+      { key: "units", label: "Units", num: true },
+      { key: "remainShare", label: "% of Remaining Rev", num: true },
+      { key: "trendDelta", label: "Trend (4w)", num: true },
+      { key: "lines", label: "Order Lines", num: true, hideSm: true },
+      { key: "items", label: "SKUs", num: true, hideSm: true },
+      { key: "firstOrder", label: "First Order", hideSm: true },
+      { key: "lastOrder", label: "Last Order", hideSm: true },
+    ],
+    defaultSort: "revenue",
+  },
+};
+
+async function init() {
+  const res = await fetch("./data.json", { cache: "no-store" });
+  if (!res.ok) { document.getElementById("meta").textContent = "No data available."; return; }
+  DATA = await res.json();
+  const other = DATA.summary.otherRevenue || 1;
+  DATA.customers.forEach(c => { c.remainShare = (c.revenue || 0) / other; });
+  document.getElementById("meta").textContent =
+    `Trailing 90 days · ${DATA.dateRange.start} → ${DATA.dateRange.end} · updated ${new Date(DATA.generatedAt).toLocaleString()}`;
+  renderStaleBanner();
+  renderKpis();
+  renderFilters();
+  renderTable();
+  try { renderCharts(); } catch (e) { console.error("Charts failed to render:", e); }
+}
+
+function renderStaleBanner() {
+  const el = document.getElementById("stale-banner");
+  const end = DATA.dateRange && DATA.dateRange.end;
+  const days = end ? Math.floor((Date.now() - new Date(end + "T00:00:00Z")) / 86400000) : 0;
+  if (days <= 3) { el.hidden = true; return; }
+  el.hidden = false;
+  el.className = "stale-banner";
+  el.innerHTML = `<strong>Data may be out of date.</strong> The most recent sale here is ` +
+    `${escapeHtml(end)}, ${fmtInt(days)} days ago — the source export has not refreshed since.`;
+}
+
+function renderKpis() {
+  const s = DATA.summary;
+  const share = s.totalRevenue ? s.cnRevenue / s.totalRevenue : 0;
+  const kpis = [
+    { label: "DCA1 Revenue (90d)", value: fmtMoney(s.totalRevenue), note: `${fmt(s.totalUnits)} units`, cls: "accent" },
+    { label: "Caffe Nero Revenue", value: fmtMoney(s.cnRevenue), note: `${fmtPct(share)} of DCA1 · ${fmtInt(s.cnLocations)} locations`, cls: "red" },
+    { label: "Revenue Without Caffe Nero", value: fmtMoney(s.otherRevenue), note: `${fmtInt(s.otherCustomers)} other customers`, cls: "green" },
+    { label: "SKUs Caffe Nero Buys", value: fmtInt(s.cnSkus), note: `of ${fmtInt(DATA.items.length)} DCA1 SKUs`, cls: "" },
+    { label: "SKUs Only Caffe Nero Buys", value: fmtInt(s.cnOnlySkus), note: `${fmtMoney(s.cnOnlyRevenue)} with no other buyer`, cls: "red" },
+    { label: `SKUs ≥${Math.round(DATA.dependentShare * 100)}% Caffe Nero`, value: fmtInt(s.dependentSkus), note: `${fmtMoney(s.dependentCnRevenue)} CN revenue`, cls: "" },
+  ];
+  document.getElementById("kpis").innerHTML = kpis.map(k =>
+    `<div class="kpi ${k.cls}"><div class="label">${k.label}</div>` +
+    `<div class="value">${k.value}</div><div class="note">${k.note}</div></div>`).join("");
+}
+
+function renderCharts() {
+  Chart.defaults.color = PALETTE.muted;
+  Chart.defaults.borderColor = PALETTE.line;
+  Chart.defaults.font.family = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  const money = { callback: (v) => fmtMoney(v) };
+
+  const wk = DATA.weekly;
+  new Chart(document.getElementById("chart-weekly"), {
+    type: "bar",
+    data: {
+      labels: wk.map(w => w.weekStart),
+      datasets: [
+        { label: "Everyone else", data: wk.map(w => w.otherRevenue), backgroundColor: PALETTE.ink, borderRadius: 3 },
+        { label: "Caffe Nero", data: wk.map(w => w.cnRevenue), backgroundColor: PALETTE.red, borderRadius: 3 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: "bottom" },
+        tooltip: { callbacks: {
+          title: (c) => `Week of ${c[0].label}`,
+          label: (c) => `${c.dataset.label}: ${fmtMoney(c.raw)}`,
+          footer: (c) => {
+            const w = wk[c[0].dataIndex], t = w.cnRevenue + w.otherRevenue;
+            return `Caffe Nero ${fmtPct(t ? w.cnRevenue / t : 0)} of the week`;
+          },
+        } },
+      },
+      scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: money } },
+    },
+  });
+
+  const top = DATA.items.filter(r => r.cnRevenue > 0)
+    .sort((a, b) => b.cnRevenue - a.cnRevenue).slice(0, 15);
+  const trunc = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+  new Chart(document.getElementById("chart-items"), {
+    type: "bar",
+    data: {
+      labels: top.map(r => r.name),
+      datasets: [
+        { label: "Caffe Nero", data: top.map(r => r.cnRevenue), backgroundColor: PALETTE.red, borderRadius: 3 },
+        { label: "Everyone else", data: top.map(r => r.otherRevenue), backgroundColor: PALETTE.ink, borderRadius: 3 },
+      ],
+    },
+    options: {
+      indexAxis: "y", responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: "bottom" },
+        tooltip: { callbacks: {
+          title: (c) => top[c[0].dataIndex].name,
+          label: (c) => `${c.dataset.label}: ${fmtMoney(c.raw)}`,
+          footer: (c) => `Caffe Nero ${fmtPct(top[c[0].dataIndex].cnShare)} of this item`,
+        } },
+      },
+      scales: {
+        x: { stacked: true, beginAtZero: true, ticks: money },
+        y: { stacked: true, ticks: { font: { size: 11 }, autoSkip: false,
+             callback: function (v) { return trunc(this.getLabelForValue(v), 34); } } },
+      },
+    },
+  });
+}
+
+function renderFilters() {
+  const el = document.getElementById("filters");
+  if (tab !== "items") { el.innerHTML = ""; return; }
+  el.innerHTML = Object.entries(FILTERS).map(([k, f]) =>
+    `<button data-filter="${k}" class="${filter === k ? "active" : ""}">${f.label}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    filter = b.dataset.filter; renderFilters(); renderTable();
+  }));
+}
+
+function rowsForTab() {
+  if (tab === "customers") return DATA.customers;
+  return DATA.items.filter(FILTERS[filter].test);
+}
+
+function filteredSortedRows() {
+  const q = filterText.toLowerCase();
+  const rows = rowsForTab().filter(r => !q ||
+    `${r.name} ${r.brand || ""} ${r.uuid || ""}`.toLowerCase().includes(q));
+  return rows.slice().sort((a, b) => {
+    const av = a[sortKey], bv = b[sortKey];
+    if (av == null && bv == null) return 0;
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    if (typeof av === "string") return sortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
+    return sortDir === "asc" ? av - bv : bv - av;
+  });
+}
+
+function sparkline(r) {
+  const pts = r.trend || [];
+  if (pts.length < 2 || pts.every(v => !v)) return '<span class="muted">—</span>';
+  const color = r.trendDir === "up" ? PALETTE.green : r.trendDir === "down" ? PALETTE.red : PALETTE.muted;
+  const arrow = r.trendDir === "up" ? "▲" : r.trendDir === "down" ? "▼" : "–";
+  const w = 64, h = 20, pad = 2;
+  const max = Math.max(...pts), min = Math.min(...pts), span = max - min || 1;
+  const x = (i) => pad + i * ((w - 2 * pad) / (pts.length - 1));
+  const y = (v) => h - pad - ((v - min) / span) * (h - 2 * pad);
+  const poly = pts.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const last = pts.length - 1;
+  const title = (DATA.trendWeeks || []).map((wk, i) => `w/o ${wk}: ${fmt(pts[i])}`).join(" · ");
+  return `<span class="spark" title="${escapeHtml(title)}">` +
+    `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-label="4 week trend ${r.trendDir}">` +
+    `<polyline points="${poly}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<circle cx="${x(last).toFixed(1)}" cy="${y(pts[last]).toFixed(1)}" r="2.4" fill="${color}"/>` +
+    `</svg><span class="spark-arrow" style="color:${color}">${arrow}</span></span>`;
+}
+
+function cnShareBar(share) {
+  const pct = Math.round(share * 100);
+  const color = share >= 0.9 ? PALETTE.red : share >= DATA.dependentShare ? PALETTE.amber : PALETTE.muted;
+  return `<span class="cn-bar"><span class="bar"><span style="width:${pct}%;background:${PALETTE.red}"></span></span>` +
+    `<span class="pct" style="color:${color}">${fmtPct(share)}</span></span>`;
+}
+
+function renderTable() {
+  const cols = TABS[tab].columns;
+  const rows = filteredSortedRows();
+  document.getElementById("table-count").textContent = `${fmtInt(rows.length)} rows`;
+  document.getElementById("grid-head").innerHTML = "<tr>" + cols.map(c =>
+    `<th class="${c.num ? "num" : ""} ${c.hideSm ? "hide-sm" : ""} ${sortKey === c.key ? (sortDir === "asc" ? "sort-asc" : "sort-desc") : ""}" data-sort="${c.key}">${c.label}</th>`
+  ).join("") + "</tr>";
+  document.getElementById("grid-body").innerHTML = rows.map(r => tab === "items" ? `<tr>
+      <td>${escapeHtml(r.name)}${r.cnOnly ? '<span class="badge-cn">CN only</span>' : ""}${uuidOf(r.uuid) ? `<div class="uuid">${r.uuid.slice(0, 8)}</div>` : ""}</td>
+      <td class="hide-sm">${escapeHtml(r.brand || "")}</td>
+      <td class="num cn">${r.cnRevenue ? fmtMoney(r.cnRevenue) : '<span class="muted">—</span>'}</td>
+      <td class="num hide-sm">${r.cnUnits ? fmt(r.cnUnits) : '<span class="muted">—</span>'}</td>
+      <td class="num hide-sm">${r.cnLocations ? fmtInt(r.cnLocations) : '<span class="muted">—</span>'}</td>
+      <td class="num other">${r.otherRevenue ? fmtMoney(r.otherRevenue) : '<span class="muted">—</span>'}</td>
+      <td class="num hide-sm">${r.otherUnits ? fmt(r.otherUnits) : '<span class="muted">—</span>'}</td>
+      <td class="num">${fmtInt(r.otherCustomers)}</td>
+      <td class="num">${cnShareBar(r.cnShare)}</td>
+      <td class="num">${sparkline(r)}</td>
+    </tr>` : `<tr>
+      <td>${escapeHtml(r.name)}${uuidOf(r.uuid) ? `<div class="uuid">${r.uuid.slice(0, 8)}</div>` : ""}</td>
+      <td class="num other">${fmtMoney(r.revenue)}</td>
+      <td class="num">${fmt(r.units)}</td>
+      <td class="num share">${fmtPct(r.remainShare)}</td>
+      <td class="num">${sparkline(r)}</td>
+      <td class="num hide-sm">${fmtInt(r.lines)}</td>
+      <td class="num hide-sm">${fmtInt(r.items)}</td>
+      <td class="hide-sm">${fmtDate(r.firstOrder)}</td>
+      <td class="hide-sm">${fmtDate(r.lastOrder)}</td>
+    </tr>`).join("");
+  document.querySelectorAll("#grid-head th").forEach(th => th.addEventListener("click", () => {
+    const key = th.dataset.sort;
+    if (sortKey === key) sortDir = sortDir === "asc" ? "desc" : "asc";
+    else { sortKey = key; sortDir = key === "name" || key === "brand" ? "asc" : "desc"; }
+    renderTable();
+  }));
+}
+
+// --- CSV --------------------------------------------------------------------
+function csvCell(v) {
+  const s = v == null ? "" : String(v);
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+function exportCsv() {
+  const cols = tab === "items" ? [
+    ["Item", r => r.name], ["Brand", r => r.brand || ""], ["Item UUID", r => uuidOf(r.uuid)],
+    ["Caffe Nero Revenue", r => r.cnRevenue.toFixed(2)], ["Caffe Nero Units", r => r.cnUnits],
+    ["Caffe Nero Locations", r => r.cnLocations], ["Caffe Nero Last Order", r => r.cnLastOrder || ""],
+    ["Other Revenue", r => r.otherRevenue.toFixed(2)], ["Other Units", r => r.otherUnits],
+    ["Other Customers", r => r.otherCustomers], ["Other Last Order", r => r.otherLastOrder || ""],
+    ["Total Revenue", r => r.totalRevenue.toFixed(2)], ["Caffe Nero % of Revenue", r => (r.cnShare * 100).toFixed(2)],
+    ["Caffe Nero Only", r => r.cnOnly ? "TRUE" : "FALSE"],
+    ["Trend ex-CN 4w Delta", r => r.trendDelta], ["Trend ex-CN Dir", r => r.trendDir],
+  ] : [
+    ["Customer", r => r.name], ["Account UUID", r => uuidOf(r.uuid)],
+    ["Revenue", r => (r.revenue || 0).toFixed(2)], ["Units", r => r.units],
+    ["% of Remaining Revenue", r => (r.remainShare * 100).toFixed(2)],
+    ["Trend 4w Delta", r => r.trendDelta], ["Trend Dir", r => r.trendDir],
+    ["Order Lines", r => r.lines], ["SKUs", r => r.items],
+    ["First Order", r => r.firstOrder || ""], ["Last Order", r => r.lastOrder || ""],
+  ];
+  const lines = [cols.map(c => csvCell(c[0])).join(",")];
+  for (const r of filteredSortedRows()) lines.push(cols.map(c => csvCell(c[1](r))).join(","));
+  const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `DCA1-caffe-nero-${tab === "items" ? "items-" + filter : "other-customers"}-${DATA.dateRange.end}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+document.getElementById("dl-csv").addEventListener("click", exportCsv);
+document.getElementById("search").addEventListener("input", (e) => { filterText = e.target.value; renderTable(); });
+document.querySelectorAll("#tabs button").forEach(btn => btn.addEventListener("click", () => {
+  tab = btn.dataset.tab;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b === btn));
+  sortKey = TABS[tab].defaultSort; sortDir = "desc";
+  renderFilters(); renderTable();
+}));
+
+init();
+</script>
+</body>
+</html>
