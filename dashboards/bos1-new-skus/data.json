@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T23:57:29+00:00",
+ "generatedAt": "2026-12-08T11:08:18+00:00",
  "warehouse": "BOS1",
  "thresholds": {
   "newWindowDays": 60,
@@ -19,14 +19,14 @@
    "status": "fresh",
    "file": "BOS1 SKU Customer Fulfillment.csv",
    "look": 2405,
-   "through": "2026-12-06",
-   "exportModified": "2026-12-07T09:01:34.929Z"
+   "through": "2026-12-07",
+   "exportModified": "2026-12-08T09:00:47.756Z"
   },
   "weekly": {
    "status": "fresh",
    "file": "BOS1 SKU Weekly Fulfillment.csv",
    "look": 2406,
-   "exportModified": "2026-12-07T11:03:23.528Z"
+   "exportModified": "2026-12-08T11:04:08.510Z"
   },
   "feoos": {
    "trackingSince": "2026-10-07"
@@ -55,7 +55,7 @@
  },
  "bos1": {
   "activeCustomers": 295,
-  "skusEverFulfilled": 751
+  "skusEverFulfilled": 752
  },
  "skus": [
   {
@@ -67,13 +67,13 @@
    "subCategory": "Nut",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-20",
-   "daysLive": 48,
+   "daysLive": 49,
    "lastOrder": "2026-12-04",
-   "daysSinceLastOrder": 2,
+   "daysSinceLastOrder": 3,
    "newToOdeko": false,
    "units": 167.0,
    "orders": 23,
-   "unitsPerWeek": 24.4,
+   "unitsPerWeek": 23.9,
    "weekly": [
     2.0,
     114.0,
@@ -97,7 +97,7 @@
    "repeatCustomers": 6,
    "repeatRate": 0.667,
    "penetration": 0.0305,
-   "perBuyerWeekly": 2.71,
+   "perBuyerWeekly": 2.65,
    "adoptionByWeek": {
     "2026-10-19": 3,
     "2026-11-02": 2,
@@ -111,8 +111,8 @@
     "perBuyerWeekly": 1.22,
     "index": 1.03
    },
-   "doc": 53.0,
-   "onHand": 152.0,
+   "doc": 105.0,
+   "onHand": 302.0,
    "onOrder": null,
    "pastDuePos": [],
    "feoosEvents": 2,
@@ -128,13 +128,13 @@
    "subCategory": "Syrups",
    "vendor": "Clark Foods Inc dba American Beverage Marketers",
    "launch": "2026-10-13",
-   "daysLive": 55,
+   "daysLive": 56,
    "lastOrder": "2026-12-04",
-   "daysSinceLastOrder": 2,
+   "daysSinceLastOrder": 3,
    "newToOdeko": false,
    "units": 157.0,
    "orders": 74,
-   "unitsPerWeek": 20.0,
+   "unitsPerWeek": 19.6,
    "weekly": [
     13.0,
     11.0,
@@ -160,7 +160,7 @@
    "repeatCustomers": 12,
    "repeatRate": 1.0,
    "penetration": 0.0407,
-   "perBuyerWeekly": 1.67,
+   "perBuyerWeekly": 1.64,
    "adoptionByWeek": {
     "2026-10-12": 10,
     "2026-10-19": 1,
@@ -191,13 +191,13 @@
    "subCategory": "Spices & Seasonings",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-14",
-   "daysLive": 54,
+   "daysLive": 55,
    "lastOrder": "2026-11-17",
-   "daysSinceLastOrder": 19,
+   "daysSinceLastOrder": 20,
    "newToOdeko": false,
    "units": 117.0,
    "orders": 50,
-   "unitsPerWeek": 15.2,
+   "unitsPerWeek": 14.9,
    "weekly": [
     9.0,
     11.0,
@@ -221,7 +221,7 @@
    "repeatCustomers": 11,
    "repeatRate": 0.917,
    "penetration": 0.0407,
-   "perBuyerWeekly": 1.26,
+   "perBuyerWeekly": 1.24,
    "adoptionByWeek": {
     "2026-10-12": 10,
     "2026-10-19": 1,
@@ -233,58 +233,56 @@
     "perBuyerWeekly": 1.01,
     "index": 10.27
    },
-   "doc": 0.0,
-   "onHand": 0.0,
+   "doc": 22.0,
+   "onHand": 3.5,
    "onOrder": null,
    "pastDuePos": [],
    "feoosEvents": 0,
-   "supplyRisk": true,
+   "supplyRisk": false,
    "verdict": "Winning"
   },
   {
-   "key": "1883 tiramisu syrup 1 liter plastic bottle",
-   "name": "1883 Tiramisu Syrup 1 Liter Plastic Bottle",
-   "itemId": "14442",
-   "brand": "1883",
-   "category": "Syrups & Smoothies",
-   "subCategory": "Syrups",
-   "vendor": "Routin America",
-   "launch": "2026-11-30",
-   "daysLive": 7,
-   "lastOrder": "2026-12-03",
-   "daysSinceLastOrder": 3,
+   "key": "ancho chili powder 16oz",
+   "name": "Ancho Chili Powder 16oz",
+   "itemId": "548324",
+   "brand": "Generic",
+   "category": "Pantry Items",
+   "subCategory": "Spices & Seasonings",
+   "vendor": "Paul W Marks Co Inc",
+   "launch": "2026-12-07",
+   "daysLive": 1,
+   "lastOrder": "2026-12-07",
+   "daysSinceLastOrder": 0,
    "newToOdeko": false,
-   "units": 6.0,
-   "orders": 2,
-   "unitsPerWeek": 6.0,
-   "weekly": [
-    6.0
-   ],
+   "units": 1.0,
+   "orders": 1,
+   "unitsPerWeek": 7.0,
+   "weekly": [],
    "byWeek": {
-    "2026-11-30": 6.0
+    "2026-12-07": 1.0
    },
    "trend": "new",
    "trendPct": null,
-   "customers": 2,
+   "customers": 1,
    "repeatCustomers": 0,
    "repeatRate": 0.0,
-   "penetration": 0.0068,
-   "perBuyerWeekly": 3.0,
+   "penetration": 0.0034,
+   "perBuyerWeekly": 7.0,
    "adoptionByWeek": {
-    "2026-11-30": 2
+    "2026-12-07": 1
    },
    "network": {
-    "warehouses": 14,
-    "penetration": 0.0067,
-    "perBuyerWeekly": 0.34,
-    "index": 1.01
+    "warehouses": 0,
+    "penetration": null,
+    "perBuyerWeekly": null,
+    "index": null
    },
-   "doc": 2.0,
-   "onHand": 0.2,
+   "doc": null,
+   "onHand": 1.0,
    "onOrder": null,
    "pastDuePos": [],
-   "feoosEvents": 1,
-   "supplyRisk": true,
+   "feoosEvents": 0,
+   "supplyRisk": false,
    "verdict": "Too early"
   },
   {
@@ -296,13 +294,13 @@
    "subCategory": "Tea",
    "vendor": "Very Fine Foods Company Limited",
    "launch": "2026-10-13",
-   "daysLive": 55,
+   "daysLive": 56,
    "lastOrder": "2026-12-01",
-   "daysSinceLastOrder": 5,
+   "daysSinceLastOrder": 6,
    "newToOdeko": false,
    "units": 45.0,
    "orders": 43,
-   "unitsPerWeek": 5.7,
+   "unitsPerWeek": 5.6,
    "weekly": [
     7.0,
     1.0,
@@ -327,7 +325,7 @@
    "repeatCustomers": 11,
    "repeatRate": 0.917,
    "penetration": 0.0407,
-   "perBuyerWeekly": 0.48,
+   "perBuyerWeekly": 0.47,
    "adoptionByWeek": {
     "2026-10-12": 10,
     "2026-10-19": 1,
@@ -348,6 +346,52 @@
    "verdict": "Winning"
   },
   {
+   "key": "1883 tiramisu syrup 1 liter plastic bottle",
+   "name": "1883 Tiramisu Syrup 1 Liter Plastic Bottle",
+   "itemId": "14442",
+   "brand": "1883",
+   "category": "Syrups & Smoothies",
+   "subCategory": "Syrups",
+   "vendor": "Routin America",
+   "launch": "2026-11-30",
+   "daysLive": 8,
+   "lastOrder": "2026-12-03",
+   "daysSinceLastOrder": 4,
+   "newToOdeko": false,
+   "units": 6.0,
+   "orders": 2,
+   "unitsPerWeek": 5.2,
+   "weekly": [
+    6.0
+   ],
+   "byWeek": {
+    "2026-11-30": 6.0
+   },
+   "trend": "new",
+   "trendPct": null,
+   "customers": 2,
+   "repeatCustomers": 0,
+   "repeatRate": 0.0,
+   "penetration": 0.0068,
+   "perBuyerWeekly": 2.62,
+   "adoptionByWeek": {
+    "2026-11-30": 2
+   },
+   "network": {
+    "warehouses": 14,
+    "penetration": 0.0067,
+    "perBuyerWeekly": 0.34,
+    "index": 1.01
+   },
+   "doc": 2.0,
+   "onHand": 0.2,
+   "onOrder": null,
+   "pastDuePos": [],
+   "feoosEvents": 1,
+   "supplyRisk": true,
+   "verdict": "Too early"
+  },
+  {
    "key": "heinz ketchup #10 can",
    "name": "Heinz Ketchup #10 Can",
    "itemId": "558313",
@@ -356,13 +400,13 @@
    "subCategory": "Condiments & Dressings",
    "vendor": "Restaurant Depot",
    "launch": "2026-11-19",
-   "daysLive": 18,
+   "daysLive": 19,
    "lastOrder": "2026-12-04",
-   "daysSinceLastOrder": 2,
+   "daysSinceLastOrder": 3,
    "newToOdeko": false,
    "units": 12.0,
    "orders": 2,
-   "unitsPerWeek": 4.7,
+   "unitsPerWeek": 4.4,
    "weekly": [
     0.0,
     6.0
@@ -377,7 +421,7 @@
    "repeatCustomers": 1,
    "repeatRate": 1.0,
    "penetration": 0.0034,
-   "perBuyerWeekly": 4.67,
+   "perBuyerWeekly": 4.42,
    "adoptionByWeek": {
     "2026-11-16": 1
    },
@@ -404,13 +448,13 @@
    "subCategory": "Deli Meat",
    "vendor": "Zoe's Meats, Inc.",
    "launch": "2026-11-02",
-   "daysLive": 35,
+   "daysLive": 36,
    "lastOrder": "2026-11-02",
-   "daysSinceLastOrder": 34,
+   "daysSinceLastOrder": 35,
    "newToOdeko": false,
    "units": 20.0,
    "orders": 1,
-   "unitsPerWeek": 4.0,
+   "unitsPerWeek": 3.9,
    "weekly": [
     20.0,
     0.0,
@@ -427,7 +471,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0034,
-   "perBuyerWeekly": 4.0,
+   "perBuyerWeekly": 3.89,
    "adoptionByWeek": {
     "2026-11-02": 1
    },
@@ -454,13 +498,13 @@
    "subCategory": "Coffee Supplies",
    "vendor": "Routin America",
    "launch": "2026-10-15",
-   "daysLive": 53,
+   "daysLive": 54,
    "lastOrder": "2026-12-03",
-   "daysSinceLastOrder": 3,
+   "daysSinceLastOrder": 4,
    "newToOdeko": false,
    "units": 28.0,
    "orders": 6,
-   "unitsPerWeek": 3.7,
+   "unitsPerWeek": 3.6,
    "weekly": [
     0.0,
     0.0,
@@ -482,7 +526,7 @@
    "repeatCustomers": 1,
    "repeatRate": 0.2,
    "penetration": 0.0169,
-   "perBuyerWeekly": 0.74,
+   "perBuyerWeekly": 0.73,
    "adoptionByWeek": {
     "2026-10-12": 1,
     "2026-11-02": 1,
@@ -504,6 +548,68 @@
    "verdict": "Building"
   },
   {
+   "key": "pacific barista almond milk 32oz",
+   "name": "Pacific Barista Almond Milk 32oz",
+   "itemId": "1498",
+   "brand": "Pacific Foods",
+   "category": "Alternative Milk",
+   "subCategory": "Nut",
+   "vendor": "Odeko EWR intracompany transfer",
+   "launch": "2026-10-09",
+   "daysLive": 60,
+   "lastOrder": "2026-12-07",
+   "daysSinceLastOrder": 0,
+   "newToOdeko": false,
+   "units": 30.0,
+   "orders": 20,
+   "unitsPerWeek": 3.5,
+   "weekly": [
+    0.0,
+    2.0,
+    5.0,
+    4.0,
+    10.0,
+    2.0,
+    0.0,
+    4.0
+   ],
+   "byWeek": {
+    "2026-10-05": 1.0,
+    "2026-10-19": 2.0,
+    "2026-10-26": 5.0,
+    "2026-11-02": 4.0,
+    "2026-11-09": 10.0,
+    "2026-11-16": 2.0,
+    "2026-11-30": 4.0,
+    "2026-12-07": 2.0
+   },
+   "trend": "fading",
+   "trendPct": -0.684,
+   "customers": 5,
+   "repeatCustomers": 2,
+   "repeatRate": 0.4,
+   "penetration": 0.0169,
+   "perBuyerWeekly": 0.7,
+   "adoptionByWeek": {
+    "2026-10-05": 1,
+    "2026-10-19": 1,
+    "2026-11-09": 3
+   },
+   "network": {
+    "warehouses": 16,
+    "penetration": 0.0754,
+    "perBuyerWeekly": 0.94,
+    "index": 0.22
+   },
+   "doc": 41.0,
+   "onHand": 19.0,
+   "onOrder": null,
+   "pastDuePos": [],
+   "feoosEvents": 0,
+   "supplyRisk": false,
+   "verdict": "Building"
+  },
+  {
    "key": "monin glass bottle pump",
    "name": "Monin Glass Bottle Pump",
    "itemId": "494",
@@ -512,13 +618,13 @@
    "subCategory": "Coffee Supplies",
    "vendor": "Monin Inc",
    "launch": "2026-10-27",
-   "daysLive": 41,
+   "daysLive": 42,
    "lastOrder": "2026-11-30",
-   "daysSinceLastOrder": 6,
+   "daysSinceLastOrder": 7,
    "newToOdeko": false,
    "units": 20.0,
    "orders": 4,
-   "unitsPerWeek": 3.4,
+   "unitsPerWeek": 3.3,
    "weekly": [
     0.0,
     2.0,
@@ -537,7 +643,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0136,
-   "perBuyerWeekly": 0.85,
+   "perBuyerWeekly": 0.83,
    "adoptionByWeek": {
     "2026-10-26": 1,
     "2026-11-09": 1,
@@ -549,74 +655,13 @@
     "perBuyerWeekly": 0.38,
     "index": 0.44
    },
-   "doc": 0.0,
-   "onHand": 0.0,
+   "doc": 30.0,
+   "onHand": 10.0,
    "onOrder": null,
    "pastDuePos": [],
    "feoosEvents": 1,
    "supplyRisk": true,
    "verdict": "Slow"
-  },
-  {
-   "key": "pacific barista almond milk 32oz",
-   "name": "Pacific Barista Almond Milk 32oz",
-   "itemId": "1498",
-   "brand": "Pacific Foods",
-   "category": "Alternative Milk",
-   "subCategory": "Nut",
-   "vendor": "Odeko EWR intracompany transfer",
-   "launch": "2026-10-09",
-   "daysLive": 59,
-   "lastOrder": "2026-12-02",
-   "daysSinceLastOrder": 4,
-   "newToOdeko": false,
-   "units": 28.0,
-   "orders": 19,
-   "unitsPerWeek": 3.3,
-   "weekly": [
-    0.0,
-    2.0,
-    5.0,
-    4.0,
-    10.0,
-    2.0,
-    0.0,
-    4.0
-   ],
-   "byWeek": {
-    "2026-10-05": 1.0,
-    "2026-10-19": 2.0,
-    "2026-10-26": 5.0,
-    "2026-11-02": 4.0,
-    "2026-11-09": 10.0,
-    "2026-11-16": 2.0,
-    "2026-11-30": 4.0
-   },
-   "trend": "fading",
-   "trendPct": -0.684,
-   "customers": 5,
-   "repeatCustomers": 2,
-   "repeatRate": 0.4,
-   "penetration": 0.0169,
-   "perBuyerWeekly": 0.66,
-   "adoptionByWeek": {
-    "2026-10-05": 1,
-    "2026-10-19": 1,
-    "2026-11-09": 3
-   },
-   "network": {
-    "warehouses": 16,
-    "penetration": 0.0754,
-    "perBuyerWeekly": 0.94,
-    "index": 0.22
-   },
-   "doc": 45.0,
-   "onHand": 21.0,
-   "onOrder": null,
-   "pastDuePos": [],
-   "feoosEvents": 0,
-   "supplyRisk": false,
-   "verdict": "Building"
   },
   {
    "key": "eversys coffee cleaning balls",
@@ -627,9 +672,9 @@
    "subCategory": "Coffee Cleaning Products",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-13",
-   "daysLive": 55,
+   "daysLive": 56,
    "lastOrder": "2026-12-01",
-   "daysSinceLastOrder": 5,
+   "daysSinceLastOrder": 6,
    "newToOdeko": false,
    "units": 22.0,
    "orders": 16,
@@ -689,13 +734,13 @@
    "subCategory": "Coffee Cleaning Products",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-12",
-   "daysLive": 56,
+   "daysLive": 57,
    "lastOrder": "2026-11-27",
-   "daysSinceLastOrder": 9,
+   "daysSinceLastOrder": 10,
    "newToOdeko": false,
    "units": 22.0,
    "orders": 13,
-   "unitsPerWeek": 2.8,
+   "unitsPerWeek": 2.7,
    "weekly": [
     9.0,
     2.0,
@@ -748,13 +793,13 @@
    "subCategory": "Spices & Seasonings",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-13",
-   "daysLive": 55,
+   "daysLive": 56,
    "lastOrder": "2026-11-25",
-   "daysSinceLastOrder": 11,
+   "daysSinceLastOrder": 12,
    "newToOdeko": false,
    "units": 21.0,
    "orders": 14,
-   "unitsPerWeek": 2.7,
+   "unitsPerWeek": 2.6,
    "weekly": [
     8.0,
     2.0,
@@ -777,7 +822,7 @@
    "repeatCustomers": 3,
    "repeatRate": 0.333,
    "penetration": 0.0305,
-   "perBuyerWeekly": 0.3,
+   "perBuyerWeekly": 0.29,
    "adoptionByWeek": {
     "2026-10-12": 3,
     "2026-10-19": 3,
@@ -808,13 +853,13 @@
    "subCategory": "Gloves & PPE",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-12-04",
-   "daysLive": 3,
+   "daysLive": 4,
    "lastOrder": "2026-12-04",
-   "daysSinceLastOrder": 2,
+   "daysSinceLastOrder": 3,
    "newToOdeko": false,
    "units": 1.0,
    "orders": 1,
-   "unitsPerWeek": 2.3,
+   "unitsPerWeek": 1.8,
    "weekly": [],
    "byWeek": {
     "2026-11-30": 1.0
@@ -825,7 +870,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0034,
-   "perBuyerWeekly": 2.33,
+   "perBuyerWeekly": 1.75,
    "adoptionByWeek": {
     "2026-11-30": 1
    },
@@ -852,13 +897,13 @@
    "subCategory": "Syrups",
    "vendor": "Routin America",
    "launch": "2026-11-19",
-   "daysLive": 18,
+   "daysLive": 19,
    "lastOrder": "2026-11-30",
-   "daysSinceLastOrder": 6,
+   "daysSinceLastOrder": 7,
    "newToOdeko": false,
    "units": 4.0,
    "orders": 2,
-   "unitsPerWeek": 1.6,
+   "unitsPerWeek": 1.5,
    "weekly": [
     0.0,
     2.0
@@ -873,7 +918,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0068,
-   "perBuyerWeekly": 0.78,
+   "perBuyerWeekly": 0.74,
    "adoptionByWeek": {
     "2026-11-16": 1,
     "2026-11-30": 1
@@ -901,13 +946,13 @@
    "subCategory": "Condiments & Dressings",
    "vendor": "Costco",
    "launch": "2026-11-19",
-   "daysLive": 18,
+   "daysLive": 19,
    "lastOrder": "2026-11-25",
-   "daysSinceLastOrder": 11,
+   "daysSinceLastOrder": 12,
    "newToOdeko": false,
    "units": 4.0,
    "orders": 2,
-   "unitsPerWeek": 1.6,
+   "unitsPerWeek": 1.5,
    "weekly": [
     1.0,
     0.0
@@ -922,7 +967,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0068,
-   "perBuyerWeekly": 0.78,
+   "perBuyerWeekly": 0.74,
    "adoptionByWeek": {
     "2026-11-16": 1,
     "2026-11-23": 1
@@ -950,9 +995,9 @@
    "subCategory": "Coffee Cleaning Products",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-20",
-   "daysLive": 48,
+   "daysLive": 49,
    "lastOrder": "2026-11-25",
-   "daysSinceLastOrder": 11,
+   "daysSinceLastOrder": 12,
    "newToOdeko": false,
    "units": 9.0,
    "orders": 5,
@@ -977,7 +1022,7 @@
    "repeatCustomers": 1,
    "repeatRate": 0.25,
    "penetration": 0.0136,
-   "perBuyerWeekly": 0.33,
+   "perBuyerWeekly": 0.32,
    "adoptionByWeek": {
     "2026-10-19": 2,
     "2026-11-09": 1,
@@ -1006,13 +1051,13 @@
    "subCategory": "Chai",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-11-19",
-   "daysLive": 18,
+   "daysLive": 19,
    "lastOrder": "2026-11-19",
-   "daysSinceLastOrder": 17,
+   "daysSinceLastOrder": 18,
    "newToOdeko": false,
    "units": 3.0,
    "orders": 1,
-   "unitsPerWeek": 1.2,
+   "unitsPerWeek": 1.1,
    "weekly": [
     0.0,
     0.0
@@ -1026,7 +1071,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0034,
-   "perBuyerWeekly": 1.17,
+   "perBuyerWeekly": 1.11,
    "adoptionByWeek": {
     "2026-11-16": 1
    },
@@ -1053,9 +1098,9 @@
    "subCategory": "Soap & Solutions",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-13",
-   "daysLive": 55,
+   "daysLive": 56,
    "lastOrder": "2026-11-27",
-   "daysSinceLastOrder": 9,
+   "daysSinceLastOrder": 10,
    "newToOdeko": false,
    "units": 9.0,
    "orders": 4,
@@ -1110,9 +1155,9 @@
    "subCategory": "Coffee Cleaning Products",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-15",
-   "daysLive": 53,
+   "daysLive": 54,
    "lastOrder": "2026-11-27",
-   "daysSinceLastOrder": 9,
+   "daysSinceLastOrder": 10,
    "newToOdeko": false,
    "units": 6.0,
    "orders": 5,
@@ -1139,7 +1184,7 @@
    "repeatCustomers": 1,
    "repeatRate": 0.25,
    "penetration": 0.0136,
-   "perBuyerWeekly": 0.2,
+   "perBuyerWeekly": 0.19,
    "adoptionByWeek": {
     "2026-10-12": 1,
     "2026-11-02": 1,
@@ -1169,9 +1214,9 @@
    "subCategory": "Branded Paper",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-28",
-   "daysLive": 40,
+   "daysLive": 41,
    "lastOrder": "2026-11-24",
-   "daysSinceLastOrder": 12,
+   "daysSinceLastOrder": 13,
    "newToOdeko": false,
    "units": 4.0,
    "orders": 3,
@@ -1223,9 +1268,9 @@
    "subCategory": "Chai",
    "vendor": "Rishi Tea/ Diaspora Tea & Herb",
    "launch": "2026-10-28",
-   "daysLive": 40,
+   "daysLive": 41,
    "lastOrder": "2026-11-25",
-   "daysSinceLastOrder": 11,
+   "daysSinceLastOrder": 12,
    "newToOdeko": false,
    "units": 4.0,
    "orders": 3,
@@ -1248,7 +1293,7 @@
    "repeatCustomers": 1,
    "repeatRate": 1.0,
    "penetration": 0.0034,
-   "perBuyerWeekly": 0.7,
+   "perBuyerWeekly": 0.68,
    "adoptionByWeek": {
     "2026-10-26": 1
    },
@@ -1275,13 +1320,13 @@
    "subCategory": "Baking",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-15",
-   "daysLive": 53,
+   "daysLive": 54,
    "lastOrder": "2026-11-20",
-   "daysSinceLastOrder": 16,
+   "daysSinceLastOrder": 17,
    "newToOdeko": false,
    "units": 5.0,
    "orders": 5,
-   "unitsPerWeek": 0.7,
+   "unitsPerWeek": 0.6,
    "weekly": [
     0.0,
     1.0,
@@ -1325,52 +1370,6 @@
    "verdict": "Building"
   },
   {
-   "key": "peppercorn whole pink 8oz",
-   "name": "Peppercorn Whole Pink 8oz",
-   "itemId": "550116",
-   "brand": "Generic",
-   "category": "Pantry Items",
-   "subCategory": "Spices & Seasonings",
-   "vendor": "Paul W Marks Co Inc",
-   "launch": "2026-11-25",
-   "daysLive": 12,
-   "lastOrder": "2026-11-25",
-   "daysSinceLastOrder": 11,
-   "newToOdeko": false,
-   "units": 1.0,
-   "orders": 1,
-   "unitsPerWeek": 0.6,
-   "weekly": [
-    0.0
-   ],
-   "byWeek": {
-    "2026-11-23": 1.0
-   },
-   "trend": "new",
-   "trendPct": null,
-   "customers": 1,
-   "repeatCustomers": 0,
-   "repeatRate": 0.0,
-   "penetration": 0.0034,
-   "perBuyerWeekly": 0.58,
-   "adoptionByWeek": {
-    "2026-11-23": 1
-   },
-   "network": {
-    "warehouses": 0,
-    "penetration": null,
-    "perBuyerWeekly": null,
-    "index": null
-   },
-   "doc": 60.0,
-   "onHand": 1.0,
-   "onOrder": null,
-   "pastDuePos": [],
-   "feoosEvents": 0,
-   "supplyRisk": false,
-   "verdict": "Too early"
-  },
-  {
    "key": "1883 pure cane sugar syrup 1l plastic",
    "name": "1883 Pure Cane Sugar Syrup 1L Plastic",
    "itemId": "6622",
@@ -1379,9 +1378,9 @@
    "subCategory": "Syrups",
    "vendor": "Routin America",
    "launch": "2026-11-11",
-   "daysLive": 26,
+   "daysLive": 27,
    "lastOrder": "2026-11-11",
-   "daysSinceLastOrder": 25,
+   "daysSinceLastOrder": 26,
    "newToOdeko": false,
    "units": 2.0,
    "orders": 1,
@@ -1400,7 +1399,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0034,
-   "perBuyerWeekly": 0.54,
+   "perBuyerWeekly": 0.52,
    "adoptionByWeek": {
     "2026-11-09": 1
    },
@@ -1427,9 +1426,9 @@
    "subCategory": "Coffee Supplies",
    "vendor": "Monin Inc",
    "launch": "2026-11-10",
-   "daysLive": 27,
+   "daysLive": 28,
    "lastOrder": "2026-11-10",
-   "daysSinceLastOrder": 26,
+   "daysSinceLastOrder": 27,
    "newToOdeko": false,
    "units": 2.0,
    "orders": 1,
@@ -1448,7 +1447,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0034,
-   "perBuyerWeekly": 0.52,
+   "perBuyerWeekly": 0.5,
    "adoptionByWeek": {
     "2026-11-09": 1
    },
@@ -1475,9 +1474,9 @@
    "subCategory": "Syrups",
    "vendor": "Monin Inc",
    "launch": "2026-10-26",
-   "daysLive": 42,
+   "daysLive": 43,
    "lastOrder": "2026-11-30",
-   "daysSinceLastOrder": 6,
+   "daysSinceLastOrder": 7,
    "newToOdeko": false,
    "units": 3.0,
    "orders": 2,
@@ -1500,7 +1499,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0068,
-   "perBuyerWeekly": 0.25,
+   "perBuyerWeekly": 0.24,
    "adoptionByWeek": {
     "2026-10-26": 1,
     "2026-11-30": 1
@@ -1520,6 +1519,52 @@
    "verdict": "Slow"
   },
   {
+   "key": "peppercorn whole pink 8oz",
+   "name": "Peppercorn Whole Pink 8oz",
+   "itemId": "550116",
+   "brand": "Generic",
+   "category": "Pantry Items",
+   "subCategory": "Spices & Seasonings",
+   "vendor": "Paul W Marks Co Inc",
+   "launch": "2026-11-25",
+   "daysLive": 13,
+   "lastOrder": "2026-11-25",
+   "daysSinceLastOrder": 12,
+   "newToOdeko": false,
+   "units": 1.0,
+   "orders": 1,
+   "unitsPerWeek": 0.5,
+   "weekly": [
+    0.0
+   ],
+   "byWeek": {
+    "2026-11-23": 1.0
+   },
+   "trend": "new",
+   "trendPct": null,
+   "customers": 1,
+   "repeatCustomers": 0,
+   "repeatRate": 0.0,
+   "penetration": 0.0034,
+   "perBuyerWeekly": 0.54,
+   "adoptionByWeek": {
+    "2026-11-23": 1
+   },
+   "network": {
+    "warehouses": 0,
+    "penetration": null,
+    "perBuyerWeekly": null,
+    "index": null
+   },
+   "doc": 60.0,
+   "onHand": 1.0,
+   "onOrder": null,
+   "pastDuePos": [],
+   "feoosEvents": 0,
+   "supplyRisk": false,
+   "verdict": "Too early"
+  },
+  {
    "key": "1883 pistachio syrup 1l plastic",
    "name": "1883 Pistachio Syrup 1L Plastic",
    "itemId": "102408",
@@ -1528,55 +1573,8 @@
    "subCategory": "Syrups",
    "vendor": "Routin America",
    "launch": "2026-11-19",
-   "daysLive": 18,
-   "lastOrder": "2026-11-19",
-   "daysSinceLastOrder": 17,
-   "newToOdeko": false,
-   "units": 1.0,
-   "orders": 1,
-   "unitsPerWeek": 0.4,
-   "weekly": [
-    0.0,
-    0.0
-   ],
-   "byWeek": {
-    "2026-11-16": 1.0
-   },
-   "trend": "new",
-   "trendPct": null,
-   "customers": 1,
-   "repeatCustomers": 0,
-   "repeatRate": 0.0,
-   "penetration": 0.0034,
-   "perBuyerWeekly": 0.39,
-   "adoptionByWeek": {
-    "2026-11-16": 1
-   },
-   "network": {
-    "warehouses": 16,
-    "penetration": 0.0188,
-    "perBuyerWeekly": 0.39,
-    "index": 0.18
-   },
-   "doc": 1740.0,
-   "onHand": 4.8,
-   "onOrder": null,
-   "pastDuePos": [],
-   "feoosEvents": 0,
-   "supplyRisk": false,
-   "verdict": "Too early"
-  },
-  {
-   "key": "lea & perrins worcestershire sauce 1 gallon",
-   "name": "Lea & Perrins Worcestershire Sauce 1 Gallon",
-   "itemId": "548131",
-   "brand": "Lea & Perrins",
-   "category": "Pantry Items",
-   "subCategory": "Condiments & Dressings",
-   "vendor": "DOT Foods",
-   "launch": "2026-11-18",
    "daysLive": 19,
-   "lastOrder": "2026-11-18",
+   "lastOrder": "2026-11-19",
    "daysSinceLastOrder": 18,
    "newToOdeko": false,
    "units": 1.0,
@@ -1600,17 +1598,17 @@
     "2026-11-16": 1
    },
    "network": {
-    "warehouses": 0,
-    "penetration": null,
-    "perBuyerWeekly": null,
-    "index": null
+    "warehouses": 16,
+    "penetration": 0.0188,
+    "perBuyerWeekly": 0.39,
+    "index": 0.18
    },
-   "doc": 120.0,
-   "onHand": 0.7,
+   "doc": 1740.0,
+   "onHand": 4.8,
    "onOrder": null,
    "pastDuePos": [],
-   "feoosEvents": 1,
-   "supplyRisk": true,
+   "feoosEvents": 0,
+   "supplyRisk": false,
    "verdict": "Too early"
   },
   {
@@ -1622,9 +1620,9 @@
    "subCategory": "Sauces",
    "vendor": "Monin Inc",
    "launch": "2026-11-05",
-   "daysLive": 32,
+   "daysLive": 33,
    "lastOrder": "2026-11-16",
-   "daysSinceLastOrder": 20,
+   "daysSinceLastOrder": 21,
    "newToOdeko": false,
    "units": 2.0,
    "orders": 2,
@@ -1645,7 +1643,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0068,
-   "perBuyerWeekly": 0.22,
+   "perBuyerWeekly": 0.21,
    "adoptionByWeek": {
     "2026-11-02": 1,
     "2026-11-16": 1
@@ -1673,9 +1671,9 @@
    "subCategory": "Spices & Seasonings",
    "vendor": "Paul W Marks Co Inc",
    "launch": "2026-10-30",
-   "daysLive": 38,
+   "daysLive": 39,
    "lastOrder": "2026-11-18",
-   "daysSinceLastOrder": 18,
+   "daysSinceLastOrder": 19,
    "newToOdeko": false,
    "units": 2.0,
    "orders": 2,
@@ -1717,58 +1715,6 @@
    "verdict": "Slow"
   },
   {
-   "key": "tenzo matcha 500g bag",
-   "name": "Tenzo Matcha 500g Bag",
-   "itemId": "12257",
-   "brand": "Tenzo",
-   "category": "Tea & Chai",
-   "subCategory": "Matcha",
-   "vendor": "Tenzo Tea",
-   "launch": "2026-10-29",
-   "daysLive": 39,
-   "lastOrder": "2026-11-06",
-   "daysSinceLastOrder": 30,
-   "newToOdeko": false,
-   "units": 2.0,
-   "orders": 2,
-   "unitsPerWeek": 0.4,
-   "weekly": [
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "byWeek": {
-    "2026-10-26": 1.0,
-    "2026-11-02": 1.0
-   },
-   "trend": "fading",
-   "trendPct": -1.0,
-   "customers": 2,
-   "repeatCustomers": 0,
-   "repeatRate": 0.0,
-   "penetration": 0.0068,
-   "perBuyerWeekly": 0.18,
-   "adoptionByWeek": {
-    "2026-10-26": 1,
-    "2026-11-02": 1
-   },
-   "network": {
-    "warehouses": 14,
-    "penetration": 0.022,
-    "perBuyerWeekly": 0.4,
-    "index": 0.31
-   },
-   "doc": 630.0,
-   "onHand": 0.9,
-   "onOrder": null,
-   "pastDuePos": [],
-   "feoosEvents": 0,
-   "supplyRisk": false,
-   "verdict": "Stalled"
-  },
-  {
    "key": "coconut dessicated macaroon fine 25lb",
    "name": "Coconut Dessicated Macaroon Fine 25lb",
    "itemId": "550431",
@@ -1777,9 +1723,9 @@
    "subCategory": "Ingredients",
    "vendor": "Siegel Egg Co. LLC dba Siegel Ingredients",
    "launch": "2026-10-28",
-   "daysLive": 40,
+   "daysLive": 41,
    "lastOrder": "2026-11-04",
-   "daysSinceLastOrder": 32,
+   "daysSinceLastOrder": 33,
    "newToOdeko": false,
    "units": 2.0,
    "orders": 2,
@@ -1821,6 +1767,53 @@
    "verdict": "Stalled"
   },
   {
+   "key": "lea & perrins worcestershire sauce 1 gallon",
+   "name": "Lea & Perrins Worcestershire Sauce 1 Gallon",
+   "itemId": "548131",
+   "brand": "Lea & Perrins",
+   "category": "Pantry Items",
+   "subCategory": "Condiments & Dressings",
+   "vendor": "DOT Foods",
+   "launch": "2026-11-18",
+   "daysLive": 20,
+   "lastOrder": "2026-11-18",
+   "daysSinceLastOrder": 19,
+   "newToOdeko": false,
+   "units": 1.0,
+   "orders": 1,
+   "unitsPerWeek": 0.3,
+   "weekly": [
+    0.0,
+    0.0
+   ],
+   "byWeek": {
+    "2026-11-16": 1.0
+   },
+   "trend": "new",
+   "trendPct": null,
+   "customers": 1,
+   "repeatCustomers": 0,
+   "repeatRate": 0.0,
+   "penetration": 0.0034,
+   "perBuyerWeekly": 0.35,
+   "adoptionByWeek": {
+    "2026-11-16": 1
+   },
+   "network": {
+    "warehouses": 0,
+    "penetration": null,
+    "perBuyerWeekly": null,
+    "index": null
+   },
+   "doc": 120.0,
+   "onHand": 0.7,
+   "onOrder": null,
+   "pastDuePos": [],
+   "feoosEvents": 1,
+   "supplyRisk": true,
+   "verdict": "Too early"
+  },
+  {
    "key": "open water sparkling water w/ electrolytes 16oz aluminum bottle - 24 pack",
    "name": "Open Water Sparkling Water W/ Electrolytes 16oz Aluminum Bottle - 24 pack",
    "itemId": "24640",
@@ -1829,9 +1822,9 @@
    "subCategory": "Water",
    "vendor": "Odeko EWR intracompany transfer",
    "launch": "2026-10-26",
-   "daysLive": 42,
+   "daysLive": 43,
    "lastOrder": "2026-10-26",
-   "daysSinceLastOrder": 41,
+   "daysSinceLastOrder": 42,
    "newToOdeko": false,
    "units": 2.0,
    "orders": 1,
@@ -1872,6 +1865,111 @@
    "verdict": "One-off"
   },
   {
+   "key": "oregano leaf 6oz",
+   "name": "Oregano Leaf 6oz",
+   "itemId": "548230",
+   "brand": "Generic",
+   "category": "Pantry Items",
+   "subCategory": "Spices & Seasonings",
+   "vendor": "Paul W Marks Co Inc",
+   "launch": "2026-10-23",
+   "daysLive": 46,
+   "lastOrder": "2026-12-07",
+   "daysSinceLastOrder": 0,
+   "newToOdeko": false,
+   "units": 2.0,
+   "orders": 2,
+   "unitsPerWeek": 0.3,
+   "weekly": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "byWeek": {
+    "2026-10-19": 1.0,
+    "2026-12-07": 1.0
+   },
+   "trend": "flat",
+   "trendPct": null,
+   "customers": 2,
+   "repeatCustomers": 0,
+   "repeatRate": 0.0,
+   "penetration": 0.0068,
+   "perBuyerWeekly": 0.15,
+   "adoptionByWeek": {
+    "2026-10-19": 1,
+    "2026-12-07": 1
+   },
+   "network": {
+    "warehouses": 0,
+    "penetration": null,
+    "perBuyerWeekly": null,
+    "index": null
+   },
+   "doc": 0.0,
+   "onHand": 0.0,
+   "onOrder": 2.0,
+   "pastDuePos": [],
+   "feoosEvents": 0,
+   "supplyRisk": false,
+   "verdict": "Slow"
+  },
+  {
+   "key": "tenzo matcha 500g bag",
+   "name": "Tenzo Matcha 500g Bag",
+   "itemId": "12257",
+   "brand": "Tenzo",
+   "category": "Tea & Chai",
+   "subCategory": "Matcha",
+   "vendor": "Tenzo Tea",
+   "launch": "2026-10-29",
+   "daysLive": 40,
+   "lastOrder": "2026-11-06",
+   "daysSinceLastOrder": 31,
+   "newToOdeko": false,
+   "units": 2.0,
+   "orders": 2,
+   "unitsPerWeek": 0.3,
+   "weekly": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "byWeek": {
+    "2026-10-26": 1.0,
+    "2026-11-02": 1.0
+   },
+   "trend": "fading",
+   "trendPct": -1.0,
+   "customers": 2,
+   "repeatCustomers": 0,
+   "repeatRate": 0.0,
+   "penetration": 0.0068,
+   "perBuyerWeekly": 0.17,
+   "adoptionByWeek": {
+    "2026-10-26": 1,
+    "2026-11-02": 1
+   },
+   "network": {
+    "warehouses": 14,
+    "penetration": 0.022,
+    "perBuyerWeekly": 0.4,
+    "index": 0.31
+   },
+   "doc": 630.0,
+   "onHand": 0.9,
+   "onOrder": null,
+   "pastDuePos": [],
+   "feoosEvents": 0,
+   "supplyRisk": false,
+   "verdict": "Stalled"
+  },
+  {
    "key": "black sesame seed 22oz",
    "name": "Black Sesame Seed 22oz",
    "itemId": "548136",
@@ -1880,9 +1978,9 @@
    "subCategory": "Spices & Seasonings",
    "vendor": "Paul W Marks Co Inc",
    "launch": "2026-11-06",
-   "daysLive": 31,
+   "daysLive": 32,
    "lastOrder": "2026-11-06",
-   "daysSinceLastOrder": 30,
+   "daysSinceLastOrder": 31,
    "newToOdeko": false,
    "units": 1.0,
    "orders": 1,
@@ -1902,7 +2000,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0034,
-   "perBuyerWeekly": 0.23,
+   "perBuyerWeekly": 0.22,
    "adoptionByWeek": {
     "2026-11-02": 1
    },
@@ -1921,57 +2019,6 @@
    "verdict": "One-off"
   },
   {
-   "key": "oregano leaf 6oz",
-   "name": "Oregano Leaf 6oz",
-   "itemId": "548230",
-   "brand": "Generic",
-   "category": "Pantry Items",
-   "subCategory": "Spices & Seasonings",
-   "vendor": "Paul W Marks Co Inc",
-   "launch": "2026-10-23",
-   "daysLive": 45,
-   "lastOrder": "2026-10-23",
-   "daysSinceLastOrder": 44,
-   "newToOdeko": false,
-   "units": 1.0,
-   "orders": 1,
-   "unitsPerWeek": 0.2,
-   "weekly": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "byWeek": {
-    "2026-10-19": 1.0
-   },
-   "trend": "flat",
-   "trendPct": null,
-   "customers": 1,
-   "repeatCustomers": 0,
-   "repeatRate": 0.0,
-   "penetration": 0.0034,
-   "perBuyerWeekly": 0.16,
-   "adoptionByWeek": {
-    "2026-10-19": 1
-   },
-   "network": {
-    "warehouses": 0,
-    "penetration": null,
-    "perBuyerWeekly": null,
-    "index": null
-   },
-   "doc": 60.0,
-   "onHand": 1.0,
-   "onOrder": null,
-   "pastDuePos": [],
-   "feoosEvents": 0,
-   "supplyRisk": false,
-   "verdict": "One-off"
-  },
-  {
    "key": "1883 dulce de leche syrup 1l plastic",
    "name": "1883 Dulce De Leche Syrup 1L Plastic",
    "itemId": "6609",
@@ -1980,9 +2027,9 @@
    "subCategory": "Syrups",
    "vendor": "Routin America",
    "launch": "2026-10-13",
-   "daysLive": 55,
+   "daysLive": 56,
    "lastOrder": "2026-10-13",
-   "daysSinceLastOrder": 54,
+   "daysSinceLastOrder": 55,
    "newToOdeko": false,
    "units": 1.0,
    "orders": 1,
@@ -2005,7 +2052,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0034,
-   "perBuyerWeekly": 0.13,
+   "perBuyerWeekly": 0.12,
    "adoptionByWeek": {
     "2026-10-12": 1
    },
@@ -2032,9 +2079,9 @@
    "subCategory": "Spices & Seasonings",
    "vendor": "",
    "launch": "2026-10-14",
-   "daysLive": 54,
+   "daysLive": 55,
    "lastOrder": "2026-10-14",
-   "daysSinceLastOrder": 53,
+   "daysSinceLastOrder": 54,
    "newToOdeko": false,
    "units": 1.0,
    "orders": 1,
@@ -2084,9 +2131,9 @@
    "subCategory": "Soups & Broths",
    "vendor": "Soofer Co., Inc. dba Sadaf Foods",
    "launch": "2026-10-20",
-   "daysLive": 48,
+   "daysLive": 49,
    "lastOrder": "2026-10-20",
-   "daysSinceLastOrder": 47,
+   "daysSinceLastOrder": 48,
    "newToOdeko": false,
    "units": 1.0,
    "orders": 1,
@@ -2108,7 +2155,7 @@
    "repeatCustomers": 0,
    "repeatRate": 0.0,
    "penetration": 0.0034,
-   "perBuyerWeekly": 0.15,
+   "perBuyerWeekly": 0.14,
    "adoptionByWeek": {
     "2026-10-19": 1
    },
@@ -2175,13 +2222,17 @@
   {
    "week": "2026-11-30",
    "total": 8170.0
+  },
+  {
+   "week": "2026-12-07",
+   "total": 2102.0
   }
  ],
  "lookerCache": {
   "pairs": {
-   "through": "2026-12-06",
+   "through": "2026-12-07",
    "activeCustomers": 295,
-   "totalCustomers": 362,
+   "totalCustomers": 363,
    "items": {
     "1883 apple syrup 1l glass bottle": {
      "name": "1883 Apple Syrup 1L Glass Bottle",
@@ -2198,8 +2249,8 @@
      "customers": 7,
      "repeatCustomers": 3,
      "adoption": {
-      "2026-09-21": 2,
       "2026-11-02": 1,
+      "2026-09-21": 2,
       "2026-10-12": 1,
       "2026-09-28": 1,
       "2026-09-14": 1,
@@ -2297,8 +2348,8 @@
      "customers": 3,
      "repeatCustomers": 1,
      "adoption": {
-      "2026-09-28": 2,
-      "2026-10-19": 1
+      "2026-10-19": 1,
+      "2026-09-28": 2
      }
     },
     "1883 maple syrup 1l glass": {
@@ -2353,10 +2404,10 @@
      "customers": 6,
      "repeatCustomers": 5,
      "adoption": {
-      "2026-09-21": 2,
       "2026-09-28": 1,
       "2026-09-14": 1,
       "2026-10-05": 1,
+      "2026-09-21": 2,
       "2026-09-07": 1
      }
     },
@@ -2429,8 +2480,8 @@
      "customers": 2,
      "repeatCustomers": 0,
      "adoption": {
-      "2026-11-30": 1,
-      "2026-11-16": 1
+      "2026-11-16": 1,
+      "2026-11-30": 1
      }
     },
     "1883 syrup pump (glass)": {
@@ -2448,13 +2499,13 @@
      "customers": 11,
      "repeatCustomers": 6,
      "adoption": {
+      "2026-10-19": 2,
+      "2026-10-26": 1,
+      "2026-11-09": 3,
       "2026-11-30": 2,
       "2026-11-02": 1,
-      "2026-11-09": 3,
       "2026-11-16": 1,
-      "2026-09-21": 1,
-      "2026-10-19": 2,
-      "2026-10-26": 1
+      "2026-09-21": 1
      }
     },
     "1883 syrup pump (plastic)": {
@@ -2472,9 +2523,9 @@
      "customers": 5,
      "repeatCustomers": 1,
      "adoption": {
+      "2026-11-02": 1,
       "2026-11-09": 2,
       "2026-10-12": 1,
-      "2026-11-02": 1,
       "2026-11-30": 1
      }
     },
@@ -2530,6 +2581,24 @@
      "repeatCustomers": 1,
      "adoption": {
       "2026-09-14": 1
+     }
+    },
+    "ancho chili powder 16oz": {
+     "name": "Ancho Chili Powder 16oz",
+     "itemId": "548324",
+     "brand": "Generic",
+     "category": "Pantry Items",
+     "subCategory": "Spices & Seasonings",
+     "vendor": "Ancho Chili Powder 16oz",
+     "created": "2026-04-29",
+     "launch": "2026-12-07",
+     "lastOrder": "2026-12-07",
+     "units": 1.0,
+     "orders": 1,
+     "customers": 1,
+     "repeatCustomers": 0,
+     "adoption": {
+      "2026-12-07": 1
      }
     },
     "bakey beet juice 12oz bottle": {
@@ -2616,16 +2685,16 @@
      "vendor": "Boylan Bottling Co. Ginger Ale Soda 4 Pack",
      "created": "2023-11-08",
      "launch": "2026-10-06",
-     "lastOrder": "2026-12-01",
-     "units": 37.0,
-     "orders": 23,
+     "lastOrder": "2026-12-07",
+     "units": 39.0,
+     "orders": 24,
      "customers": 8,
      "repeatCustomers": 4,
      "adoption": {
-      "2026-10-05": 3,
       "2026-10-26": 2,
-      "2026-11-09": 1,
-      "2026-10-19": 2
+      "2026-10-19": 2,
+      "2026-10-05": 3,
+      "2026-11-09": 1
      }
     },
     "boylan bottling co. root beer soda": {
@@ -2643,9 +2712,9 @@
      "customers": 3,
      "repeatCustomers": 2,
      "adoption": {
+      "2026-10-19": 1,
       "2026-10-26": 1,
-      "2026-09-28": 1,
-      "2026-10-19": 1
+      "2026-09-28": 1
      }
     },
     "braswell's sweet potato butter": {
@@ -2683,11 +2752,11 @@
      "customers": 9,
      "repeatCustomers": 6,
      "adoption": {
-      "2026-11-09": 2,
-      "2026-11-02": 2,
       "2026-10-19": 3,
       "2026-11-23": 1,
-      "2026-11-30": 1
+      "2026-11-30": 1,
+      "2026-11-09": 2,
+      "2026-11-02": 2
      }
     },
     "cayenne pepper 5lb": {
@@ -2800,8 +2869,8 @@
      "customers": 12,
      "repeatCustomers": 10,
      "adoption": {
-      "2026-10-12": 5,
       "2026-10-19": 1,
+      "2026-10-12": 5,
       "2026-10-05": 3,
       "2026-11-09": 1,
       "2026-11-02": 1,
@@ -2838,15 +2907,16 @@
      "vendor": "Dry Lavender 1lb",
      "created": "2026-04-28",
      "launch": "2026-09-11",
-     "lastOrder": "2026-11-25",
-     "units": 3.0,
-     "orders": 3,
-     "customers": 3,
+     "lastOrder": "2026-12-07",
+     "units": 4.0,
+     "orders": 4,
+     "customers": 4,
      "repeatCustomers": 0,
      "adoption": {
       "2026-11-23": 1,
       "2026-10-26": 1,
-      "2026-09-07": 1
+      "2026-09-07": 1,
+      "2026-12-07": 1
      }
     },
     "duro kraft shopping bag 10\" x 6.75\" x 12\"": {
@@ -2882,9 +2952,9 @@
      "customers": 3,
      "repeatCustomers": 1,
      "adoption": {
-      "2026-10-26": 1,
       "2026-11-16": 1,
-      "2026-10-12": 1
+      "2026-10-12": 1,
+      "2026-10-26": 1
      }
     },
     "ecologic foaming drain treatment (e45f) 1qt bottle": {
@@ -2923,11 +2993,11 @@
      "customers": 6,
      "repeatCustomers": 4,
      "adoption": {
-      "2026-11-09": 2,
-      "2026-11-02": 1,
       "2026-10-26": 1,
       "2026-10-05": 1,
-      "2026-10-12": 1
+      "2026-11-09": 2,
+      "2026-10-12": 1,
+      "2026-11-02": 1
      }
     },
     "eversys coffee cleaning balls": {
@@ -2946,9 +3016,9 @@
      "repeatCustomers": 6,
      "adoption": {
       "2026-10-12": 4,
-      "2026-11-30": 1,
       "2026-10-26": 3,
       "2026-11-16": 1,
+      "2026-11-30": 1,
       "2026-11-23": 1
      }
     },
@@ -2968,8 +3038,8 @@
      "repeatCustomers": 3,
      "adoption": {
       "2026-10-05": 3,
-      "2026-10-19": 1,
       "2026-09-14": 1,
+      "2026-10-19": 1,
       "2026-10-26": 1
      }
     },
@@ -2988,8 +3058,8 @@
      "customers": 9,
      "repeatCustomers": 3,
      "adoption": {
-      "2026-10-19": 3,
       "2026-10-12": 3,
+      "2026-10-19": 3,
       "2026-10-26": 1,
       "2026-11-02": 1,
       "2026-11-23": 1
@@ -3028,8 +3098,8 @@
      "customers": 2,
      "repeatCustomers": 2,
      "adoption": {
-      "2026-11-09": 1,
-      "2026-09-21": 1
+      "2026-09-21": 1,
+      "2026-11-09": 1
      }
     },
     "hollander dutched chocolate cafe sauce 64oz": {
@@ -3050,9 +3120,9 @@
       "2026-10-05": 5,
       "2026-10-12": 3,
       "2026-10-19": 3,
-      "2026-11-16": 2,
-      "2026-11-09": 1,
       "2026-09-21": 1,
+      "2026-11-09": 1,
+      "2026-11-16": 2,
       "2026-10-26": 1
      }
     },
@@ -3072,8 +3142,8 @@
      "repeatCustomers": 3,
      "adoption": {
       "2026-09-14": 1,
-      "2026-09-21": 2,
       "2026-11-23": 1,
+      "2026-09-21": 2,
       "2026-10-12": 2
      }
     },
@@ -3093,9 +3163,9 @@
      "repeatCustomers": 3,
      "adoption": {
       "2026-10-12": 2,
+      "2026-10-19": 3,
       "2026-09-14": 1,
       "2026-10-05": 1,
-      "2026-10-19": 3,
       "2026-11-23": 1,
       "2026-11-30": 1
      }
@@ -3115,10 +3185,10 @@
      "customers": 15,
      "repeatCustomers": 12,
      "adoption": {
-      "2026-10-12": 10,
-      "2026-09-21": 1,
-      "2026-10-19": 1,
       "2026-11-16": 2,
+      "2026-10-12": 10,
+      "2026-10-19": 1,
+      "2026-09-21": 1,
       "2026-10-26": 1
      }
     },
@@ -3150,17 +3220,17 @@
      "vendor": "Humankind Spring Water-23oz, 24",
      "created": "2021-03-06",
      "launch": "2026-09-23",
-     "lastOrder": "2026-12-03",
-     "units": 24.0,
-     "orders": 16,
+     "lastOrder": "2026-12-07",
+     "units": 25.0,
+     "orders": 17,
      "customers": 6,
      "repeatCustomers": 5,
      "adoption": {
-      "2026-10-19": 1,
-      "2026-09-28": 1,
       "2026-10-26": 1,
       "2026-09-21": 1,
       "2026-10-12": 1,
+      "2026-10-19": 1,
+      "2026-09-28": 1,
       "2026-10-05": 1
      }
     },
@@ -3197,10 +3267,10 @@
      "customers": 7,
      "repeatCustomers": 1,
      "adoption": {
-      "2026-11-09": 1,
-      "2026-09-21": 1,
       "2026-11-30": 1,
       "2026-09-28": 1,
+      "2026-11-09": 1,
+      "2026-09-21": 1,
       "2026-10-19": 1,
       "2026-11-16": 1,
       "2026-11-02": 1
@@ -3215,23 +3285,24 @@
      "vendor": "C5300 (Kraft) | Karat Kraft Cup Jackets for 10-24oz Hot Cups",
      "created": "2023-05-11",
      "launch": "2026-09-10",
-     "lastOrder": "2026-12-04",
-     "units": 32.0,
-     "orders": 31,
-     "customers": 22,
-     "repeatCustomers": 6,
+     "lastOrder": "2026-12-07",
+     "units": 35.0,
+     "orders": 33,
+     "customers": 23,
+     "repeatCustomers": 7,
      "adoption": {
-      "2026-11-30": 2,
+      "2026-11-16": 3,
       "2026-10-19": 1,
+      "2026-09-07": 1,
+      "2026-11-30": 2,
+      "2026-11-09": 2,
+      "2026-10-26": 4,
       "2026-11-02": 2,
       "2026-11-23": 3,
-      "2026-10-26": 4,
       "2026-10-12": 2,
       "2026-09-21": 1,
-      "2026-11-16": 3,
-      "2026-09-07": 1,
-      "2026-11-09": 2,
-      "2026-09-28": 1
+      "2026-09-28": 1,
+      "2026-12-07": 1
      }
     },
     "karat kraft shopping bag with twisted handles, 12.2\"w x 14\"h x 7.5\"l (fp-sb120)": {
@@ -3290,10 +3361,10 @@
      "customers": 7,
      "repeatCustomers": 5,
      "adoption": {
+      "2026-10-19": 2,
       "2026-11-09": 1,
       "2026-09-21": 1,
       "2026-10-12": 1,
-      "2026-10-19": 2,
       "2026-11-23": 1,
       "2026-11-02": 1
      }
@@ -3351,8 +3422,8 @@
      "repeatCustomers": 11,
      "adoption": {
       "2026-10-05": 6,
-      "2026-10-12": 4,
       "2026-10-19": 1,
+      "2026-10-12": 4,
       "2026-10-26": 1
      }
     },
@@ -3391,9 +3462,9 @@
      "customers": 5,
      "repeatCustomers": 3,
      "adoption": {
+      "2026-11-02": 1,
       "2026-10-05": 1,
       "2026-09-21": 1,
-      "2026-11-02": 1,
       "2026-09-07": 1,
       "2026-10-12": 1
      }
@@ -3413,10 +3484,10 @@
      "customers": 5,
      "repeatCustomers": 2,
      "adoption": {
-      "2026-10-26": 1,
       "2026-10-12": 1,
       "2026-09-21": 2,
-      "2026-11-23": 1
+      "2026-11-23": 1,
+      "2026-10-26": 1
      }
     },
     "monin cookie butter syrup 750ml glass": {
@@ -3454,8 +3525,8 @@
      "customers": 2,
      "repeatCustomers": 0,
      "adoption": {
-      "2026-11-02": 1,
-      "2026-11-16": 1
+      "2026-11-16": 1,
+      "2026-11-02": 1
      }
     },
     "monin french vanilla syrup 750ml glass": {
@@ -3533,9 +3604,9 @@
      "customers": 6,
      "repeatCustomers": 3,
      "adoption": {
+      "2026-10-19": 1,
       "2026-10-26": 2,
       "2026-11-16": 1,
-      "2026-10-19": 1,
       "2026-09-28": 1,
       "2026-11-09": 1
      }
@@ -3625,16 +3696,17 @@
      "vendor": "Monin Toasted Marshmallow Syrup 750mL, 1",
      "created": "2020-07-17",
      "launch": "2026-09-10",
-     "lastOrder": "2026-11-10",
-     "units": 19.0,
-     "orders": 6,
-     "customers": 6,
+     "lastOrder": "2026-12-07",
+     "units": 21.0,
+     "orders": 7,
+     "customers": 7,
      "repeatCustomers": 0,
      "adoption": {
+      "2026-11-02": 2,
+      "2026-12-07": 1,
       "2026-09-07": 1,
       "2026-10-26": 1,
       "2026-11-09": 1,
-      "2026-11-02": 2,
       "2026-09-21": 1
      }
     },
@@ -3647,19 +3719,19 @@
      "vendor": "Mooala Barista Banana Milk 32oz",
      "created": "2026-02-03",
      "launch": "2026-09-10",
-     "lastOrder": "2026-12-04",
-     "units": 274.0,
-     "orders": 78,
+     "lastOrder": "2026-12-07",
+     "units": 298.0,
+     "orders": 81,
      "customers": 17,
      "repeatCustomers": 11,
      "adoption": {
+      "2026-10-19": 3,
       "2026-09-14": 1,
       "2026-10-12": 3,
+      "2026-10-05": 2,
       "2026-09-07": 3,
       "2026-11-16": 4,
-      "2026-11-09": 1,
-      "2026-10-05": 2,
-      "2026-10-19": 3
+      "2026-11-09": 1
      }
     },
     "nouka black sesame paste - pure ground sesame seeds 1lb": {
@@ -3715,10 +3787,10 @@
      "customers": 7,
      "repeatCustomers": 3,
      "adoption": {
-      "2026-11-02": 1,
-      "2026-10-05": 2,
-      "2026-10-26": 2,
       "2026-11-09": 1,
+      "2026-11-02": 1,
+      "2026-10-26": 2,
+      "2026-10-05": 2,
       "2026-11-30": 1
      }
     },
@@ -3731,13 +3803,14 @@
      "vendor": "Oregano Leaf 6oz",
      "created": "2026-04-29",
      "launch": "2026-10-23",
-     "lastOrder": "2026-10-23",
-     "units": 1.0,
-     "orders": 1,
-     "customers": 1,
+     "lastOrder": "2026-12-07",
+     "units": 2.0,
+     "orders": 2,
+     "customers": 2,
      "repeatCustomers": 0,
      "adoption": {
-      "2026-10-19": 1
+      "2026-10-19": 1,
+      "2026-12-07": 1
      }
     },
     "pacific barista almond milk 32oz": {
@@ -3749,9 +3822,9 @@
      "vendor": "(04312) Pacific Barista Almond Original -32oz, 12",
      "created": "2020-07-17",
      "launch": "2026-10-09",
-     "lastOrder": "2026-12-02",
-     "units": 28.0,
-     "orders": 19,
+     "lastOrder": "2026-12-07",
+     "units": 30.0,
+     "orders": 20,
      "customers": 5,
      "repeatCustomers": 2,
      "adoption": {
@@ -3793,8 +3866,8 @@
      "customers": 2,
      "repeatCustomers": 0,
      "adoption": {
-      "2026-09-07": 1,
-      "2026-10-05": 1
+      "2026-10-05": 1,
+      "2026-09-07": 1
      }
     },
     "re\u00e1l fig puree infused syrup 16.9fl oz": {
@@ -3813,8 +3886,8 @@
      "repeatCustomers": 12,
      "adoption": {
       "2026-10-12": 10,
-      "2026-10-26": 1,
-      "2026-10-19": 1
+      "2026-10-19": 1,
+      "2026-10-26": 1
      }
     },
     "rishi 1:1 organic masala chai concentrate 32oz": {
@@ -3965,8 +4038,8 @@
      "repeatCustomers": 4,
      "adoption": {
       "2026-10-12": 4,
-      "2026-11-23": 1,
-      "2026-11-02": 3
+      "2026-11-02": 3,
+      "2026-11-23": 1
      }
     },
     "urnex cafiza espresso machine cleaner powder 20oz": {
@@ -4006,10 +4079,10 @@
      "customers": 10,
      "repeatCustomers": 4,
      "adoption": {
-      "2026-10-12": 3,
-      "2026-10-19": 2,
-      "2026-10-26": 2,
       "2026-11-16": 1,
+      "2026-10-19": 2,
+      "2026-10-12": 3,
+      "2026-10-26": 2,
       "2026-11-09": 1,
       "2026-10-05": 1
      }
@@ -4071,10 +4144,10 @@
      "repeatCustomers": 12,
      "adoption": {
       "2026-10-05": 5,
-      "2026-10-19": 3,
       "2026-10-12": 6,
-      "2026-09-14": 1,
-      "2026-11-02": 1
+      "2026-11-02": 1,
+      "2026-10-19": 3,
+      "2026-09-14": 1
      }
     },
     "very fine foods - hojicha powder 1kg bag": {
@@ -4124,16 +4197,17 @@
      "vendor": "(VBRST322) Victoria Bay Register Tape Roll Thermal White Paper, 220ft, 3.125\"",
      "created": "2023-07-07",
      "launch": "2026-10-06",
-     "lastOrder": "2026-11-17",
-     "units": 5.0,
-     "orders": 5,
-     "customers": 4,
+     "lastOrder": "2026-12-07",
+     "units": 6.0,
+     "orders": 6,
+     "customers": 5,
      "repeatCustomers": 1,
      "adoption": {
-      "2026-10-12": 1,
-      "2026-11-09": 1,
       "2026-11-16": 1,
-      "2026-10-05": 1
+      "2026-10-05": 1,
+      "2026-12-07": 1,
+      "2026-10-12": 1,
+      "2026-11-09": 1
      }
     },
     "zoe's bacon applewood ends & pcs dry cured 10lb": {
@@ -4209,7 +4283,7 @@
      }
     }
    },
-   "exportModified": "2026-12-07T09:01:34.929Z"
+   "exportModified": "2026-12-08T09:00:47.756Z"
   },
   "weekly": {
    "items": {
@@ -4322,6 +4396,9 @@
      "2026-11-16": 2.0,
      "2026-11-23": 1.0
     },
+    "ancho chili powder 16oz": {
+     "2026-12-07": 1.0
+    },
     "bakey beet juice 12oz bottle": {
      "2026-09-14": 8.0,
      "2026-09-21": 10.0,
@@ -4350,7 +4427,8 @@
      "2026-11-09": 3.0,
      "2026-11-16": 4.0,
      "2026-11-23": 2.0,
-     "2026-11-30": 4.0
+     "2026-11-30": 4.0,
+     "2026-12-07": 2.0
     },
     "boylan bottling co. root beer soda": {
      "2026-09-28": 1.0,
@@ -4430,7 +4508,8 @@
     },
     "dry lavender 1lb": {
      "2026-10-26": 1.0,
-     "2026-11-23": 1.0
+     "2026-11-23": 1.0,
+     "2026-12-07": 1.0
     },
     "duro kraft shopping bag 10\" x 6.75\" x 12\"": {
      "2026-09-14": 2.0
@@ -4553,7 +4632,8 @@
      "2026-10-26": 3.0,
      "2026-11-09": 3.0,
      "2026-11-16": 1.0,
-     "2026-11-30": 7.0
+     "2026-11-30": 7.0,
+     "2026-12-07": 1.0
     },
     "kp matzo meal 25lb": {
      "2026-09-14": 1.0
@@ -4578,7 +4658,8 @@
      "2026-11-09": 5.0,
      "2026-11-16": 5.0,
      "2026-11-23": 3.0,
-     "2026-11-30": 6.0
+     "2026-11-30": 6.0,
+     "2026-12-07": 3.0
     },
     "karat kraft shopping bag with twisted handles, 12.2\"w x 14\"h x 7.5\"l (fp-sb120)": {
      "2026-10-05": 2.0
@@ -4707,7 +4788,8 @@
      "2026-09-21": 3.0,
      "2026-10-26": 3.0,
      "2026-11-02": 7.0,
-     "2026-11-09": 4.0
+     "2026-11-09": 4.0,
+     "2026-12-07": 2.0
     },
     "mooala barista banana milk 32oz": {
      "2026-09-14": 3.0,
@@ -4720,7 +4802,8 @@
      "2026-11-09": 25.0,
      "2026-11-16": 38.0,
      "2026-11-23": 93.0,
-     "2026-11-30": 22.0
+     "2026-11-30": 22.0,
+     "2026-12-07": 24.0
     },
     "nouka black sesame paste - pure ground sesame seeds 1lb": {
      "2026-10-12": 10.0,
@@ -4744,7 +4827,8 @@
      "2026-11-30": 3.0
     },
     "oregano leaf 6oz": {
-     "2026-10-19": 1.0
+     "2026-10-19": 1.0,
+     "2026-12-07": 1.0
     },
     "pacific barista almond milk 32oz": {
      "2026-10-05": 1.0,
@@ -4753,7 +4837,8 @@
      "2026-11-02": 4.0,
      "2026-11-09": 10.0,
      "2026-11-16": 2.0,
-     "2026-11-30": 4.0
+     "2026-11-30": 4.0,
+     "2026-12-07": 2.0
     },
     "peppercorn whole pink 8oz": {
      "2026-11-23": 1.0
@@ -4866,7 +4951,8 @@
      "2026-10-05": 1.0,
      "2026-10-12": 1.0,
      "2026-11-09": 2.0,
-     "2026-11-16": 1.0
+     "2026-11-16": 1.0,
+     "2026-12-07": 1.0
     },
     "zoe's bacon applewood ends & pcs dry cured 10lb": {
      "2026-09-28": 10.0
@@ -4893,9 +4979,10 @@
     "2026-11-09": 9091.0,
     "2026-11-16": 9525.0,
     "2026-11-23": 6638.0,
-    "2026-11-30": 8170.0
+    "2026-11-30": 8170.0,
+    "2026-12-07": 2102.0
    },
-   "exportModified": "2026-12-07T11:03:23.528Z"
+   "exportModified": "2026-12-08T11:04:08.510Z"
   }
  },
  "feoosHistory": {
@@ -12809,6 +12896,222 @@
      "Spindrift Lime",
      "The Brattle Theater - 40 Brattle Street",
      "3"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-05",
+     "Natalie's Natural Lemonade 12oz Bottle",
+     "PopUp Bagels Cranston - 75 Hillside Road",
+     "3"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Ghirardelli Sweet Ground Chocolate Powder 30lb Box",
+     "The Farmstand at Mahoney's Winchester - 248 Cambridge Street",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Imported Brie D'Amir 6lb",
+     "Bagelsaurus - 1796 Massachusetts Avenue",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Kohler Black Forest Ham 8lb",
+     "Depasquale's Night Cap - 339 River Street",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Kohler Black Forest Ham 8lb",
+     "Za - 138 Massachusetts Ave.",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Natalie's Natural Lemonade 12oz Bottle",
+     "Quebrada Baking Co - 208 Massachusetts Avenue",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Natalie's Natural Lemonade 12oz Bottle",
+     "Quebrada Baking Co - 281 Orchard Street",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Natalie's Orange Juice 12oz Bottle",
+     "Bagelsaurus - 1796 Massachusetts Avenue",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Natalie's Orange Juice 12oz Bottle",
+     "Kohi Coffee Company - 92 Guest Street",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Natalie's Orange Juice 12oz Bottle",
+     "Quebrada Baking Co - 208 Massachusetts Avenue",
+     "2"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Natalie's Orange Juice 12oz Bottle",
+     "Quebrada Baking Co - 281 Orchard Street",
+     "2"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Roasted Red Peppers #10 Can",
+     "Za - 138 Massachusetts Ave.",
+     "3"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Sadaf Lebni (Kefir Cheese) 16oz",
+     "Lehrhaus - 425 Washington St",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-06",
+     "Spindrift Lime",
+     "BLOC CAFE - 11 Bow Street",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-07",
+     "Cocoa Powder Dutch 5lb",
+     "Jadu - 767 Centre St",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-07",
+     "Crowley 40% Heavy Cream 1 Quart",
+     "Mariposa Bakery - 424 Massachusetts Ave",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-07",
+     "Deep River Potato Chips Mesquite BBQ 2oz Bag",
+     "American Provisions - 613 E. Broadway",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-07",
+     "Dustless Black Pepper 5lb",
+     "Pressed Cafe - 3 Bud Way #25",
+     "32"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-07",
+     "Ghirardelli Sweet Ground Chocolate Powder 30lb Box",
+     "Pavement - Kitchen - 415 Western Ave",
+     "6"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-07",
+     "Kohler Black Forest Ham 8lb",
+     "Ziggy's - 583 Washington Street",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-07",
+     "Natalie's Natural Lemonade 12oz Bottle",
+     "Changing - 92 Pleasant Street",
+     "2"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-07",
+     "Natalie's Orange Juice 12oz Bottle",
+     "Saint\u2019s Caf\u00e9 - 25 Fuller Street",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-08",
+     "Carlson's Apple Cider 1 Pint",
+     "Square Root Rozzie - 2 Corinth Street",
+     "1"
+    ],
+    "n": 1
+   },
+   {
+    "k": [
+     "2026-12-08",
+     "Sadaf Baghala Fava Green Double-Peeled",
+     "Arax Market - 585 Mount Auburn Street",
+     "2"
     ],
     "n": 1
    }
