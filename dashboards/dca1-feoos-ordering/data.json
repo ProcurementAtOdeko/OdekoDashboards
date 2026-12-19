@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-19T08:40:00.588592+00:00",
+  "generatedAt": "2026-12-19T14:43:02.308050+00:00",
   "warehouse": "DCA1",
   "feoosRange": {
-    "min": "2026-12-12",
-    "max": "2026-12-17",
+    "min": "2026-12-13",
+    "max": "2026-12-18",
     "days": 6
   },
   "salesRange": {
@@ -12,18 +12,18 @@
   },
   "locationLevel": true,
   "sourceNote": {
-    "dca1FeoosEvents": 52,
+    "dca1FeoosEvents": 47,
     "networkFeoosDca1Events": 121,
-    "networkFeoosDca1Locations": 42,
-    "networkFeoosCohortLocations": 5
+    "networkFeoosDca1Locations": 43,
+    "networkFeoosCohortLocations": 6
   },
   "summary": {
-    "feoosEvents": 52,
-    "feoosSkus": 15,
-    "feoosUnits": 133.0,
+    "feoosEvents": 47,
+    "feoosSkus": 17,
+    "feoosUnits": 140.0,
     "feoosCohortSkus": 0,
     "feoosCohortUnits": 0,
-    "feoosTransitionSkus": 2,
+    "feoosTransitionSkus": 3,
     "cohortTotal": 73,
     "cohortLive": 0,
     "cohortNotYet": 73,
@@ -50,16 +50,30 @@
     {
       "name": "Compass Coffee Cardinal Roast - 6 / 12 oz ctn",
       "brand": "Compass Coffee",
-      "events": 12,
-      "units": 26.0,
-      "firstEvent": "2026-12-12",
+      "events": 11,
+      "units": 24.0,
+      "firstEvent": "2026-12-13",
       "lastEvent": "2026-12-16",
-      "daysAffected": 5,
+      "daysAffected": 4,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
       "pack": "6 / 12 oz",
       "formatStatus": "n/a"
+    },
+    {
+      "name": "Monin Passion Fruit Syrup 750ml Glass",
+      "brand": "Monin",
+      "events": 1,
+      "units": 19.0,
+      "firstEvent": "2026-12-18",
+      "lastEvent": "2026-12-18",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": true,
+      "inPlan": true,
+      "pack": "750 ml glass",
+      "formatStatus": "preferred"
     },
     {
       "name": "Rishi 1:1 Organic London Fog Tea Concentrate 32oz",
@@ -88,20 +102,6 @@
       "inPlan": true,
       "pack": "750 ml glass",
       "formatStatus": "preferred"
-    },
-    {
-      "name": "EatCommonGood Breakfast Sandwich - Bacon Egg and Cheese - 1 / 14 ct",
-      "brand": "EatCommonGood",
-      "events": 7,
-      "units": 13.0,
-      "firstEvent": "2026-12-12",
-      "lastEvent": "2026-12-14",
-      "daysAffected": 3,
-      "cohortOrders": false,
-      "inTransition": false,
-      "inPlan": false,
-      "pack": "",
-      "formatStatus": "n/a"
     },
     {
       "name": "Torani Real Fruit Wildberry Smoothie Mix 64 oz. Bottle(s)",
@@ -148,11 +148,11 @@
     {
       "name": "Baked Fresh - Cinnamon Roll - 1 / 20 ct",
       "brand": "Baked Fresh",
-      "events": 6,
-      "units": 8.0,
-      "firstEvent": "2026-12-12",
+      "events": 5,
+      "units": 7.0,
+      "firstEvent": "2026-12-13",
       "lastEvent": "2026-12-16",
-      "daysAffected": 5,
+      "daysAffected": 4,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
@@ -160,17 +160,17 @@
       "formatStatus": "n/a"
     },
     {
-      "name": "Urnex Rinza Milk Frother Cleaner 32oz. Bottle",
-      "brand": "Urnex",
+      "name": "EatCommonGood Breakfast Sandwich - Bacon Egg and Cheese - 1 / 14 ct",
+      "brand": "EatCommonGood",
       "events": 4,
       "units": 6.0,
-      "firstEvent": "2026-12-12",
-      "lastEvent": "2026-12-15",
-      "daysAffected": 3,
+      "firstEvent": "2026-12-13",
+      "lastEvent": "2026-12-14",
+      "daysAffected": 2,
       "cohortOrders": false,
       "inTransition": false,
       "inPlan": false,
-      "pack": "32 oz",
+      "pack": "",
       "formatStatus": "n/a"
     },
     {
@@ -188,6 +188,20 @@
       "formatStatus": "n/a"
     },
     {
+      "name": "Urnex Rinza Milk Frother Cleaner 32oz. Bottle",
+      "brand": "Urnex",
+      "events": 3,
+      "units": 4.0,
+      "firstEvent": "2026-12-13",
+      "lastEvent": "2026-12-15",
+      "daysAffected": 2,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "32 oz",
+      "formatStatus": "n/a"
+    },
+    {
       "name": "Baked Fresh - Coffee Cake - 1 / 36 ct",
       "brand": "Baked Fresh",
       "events": 3,
@@ -199,20 +213,6 @@
       "inTransition": false,
       "inPlan": false,
       "pack": "",
-      "formatStatus": "n/a"
-    },
-    {
-      "name": "Hollander White Chocolate Sauce 64oz",
-      "brand": "Hollander",
-      "events": 2,
-      "units": 3.0,
-      "firstEvent": "2026-12-12",
-      "lastEvent": "2026-12-14",
-      "daysAffected": 2,
-      "cohortOrders": false,
-      "inTransition": false,
-      "inPlan": false,
-      "pack": "64 oz",
       "formatStatus": "n/a"
     },
     {
@@ -244,6 +244,34 @@
       "formatStatus": "n/a"
     },
     {
+      "name": "Compass Coffee Simple Syrups - Gingerbread - 6 / 1 L btl",
+      "brand": "Compass Coffee",
+      "events": 1,
+      "units": 2.0,
+      "firstEvent": "2026-12-18",
+      "lastEvent": "2026-12-18",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "6 / 1 L",
+      "formatStatus": "n/a"
+    },
+    {
+      "name": "Hollander White Chocolate Sauce 64oz",
+      "brand": "Hollander",
+      "events": 1,
+      "units": 1.0,
+      "firstEvent": "2026-12-14",
+      "lastEvent": "2026-12-14",
+      "daysAffected": 1,
+      "cohortOrders": false,
+      "inTransition": false,
+      "inPlan": false,
+      "pack": "64 oz",
+      "formatStatus": "n/a"
+    },
+    {
       "name": "iSi Eco Series Professional Cream Chargers",
       "brand": "iSi",
       "events": 1,
@@ -259,11 +287,6 @@
     }
   ],
   "feoosTrend": [
-    {
-      "date": "2026-12-12",
-      "events": 7,
-      "units": 14.0
-    },
     {
       "date": "2026-12-13",
       "events": 13,
@@ -288,9 +311,19 @@
       "date": "2026-12-17",
       "events": 2,
       "units": 6.0
+    },
+    {
+      "date": "2026-12-18",
+      "events": 2,
+      "units": 21.0
     }
   ],
   "feoosBrands": [
+    {
+      "brand": "Monin",
+      "units": 34.0,
+      "events": 2
+    },
     {
       "brand": "Compass Coffee",
       "units": 26.0,
@@ -300,16 +333,6 @@
       "brand": "Rishi",
       "units": 16.0,
       "events": 2
-    },
-    {
-      "brand": "Monin",
-      "units": 15.0,
-      "events": 1
-    },
-    {
-      "brand": "EatCommonGood",
-      "units": 13.0,
-      "events": 7
     },
     {
       "brand": "Torani",
@@ -322,17 +345,17 @@
       "events": 1
     },
     {
-      "brand": "Baked Fresh",
-      "units": 11.0,
-      "events": 9
-    },
-    {
       "brand": "Humankind",
       "units": 10.0,
       "events": 5
     },
     {
-      "brand": "Urnex",
+      "brand": "Baked Fresh",
+      "units": 10.0,
+      "events": 8
+    },
+    {
+      "brand": "EatCommonGood",
       "units": 6.0,
       "events": 4
     },
@@ -342,12 +365,17 @@
       "events": 3
     },
     {
-      "brand": "Hollander",
-      "units": 3.0,
-      "events": 2
+      "brand": "Urnex",
+      "units": 4.0,
+      "events": 3
     },
     {
       "brand": "Cuisine Solutions",
+      "units": 2.0,
+      "events": 2
+    },
+    {
+      "brand": "Saratoga Spring Water",
       "units": 2.0,
       "events": 2
     }
